@@ -171,15 +171,13 @@ src="https://www.facebook.com/tr?id=1200253916991669&ev=PageView&noscript=1"
   .vd-speed:hover { border-color: var(--shade); }
 
   /* Footer */
-  .wmhq-footer { background: var(--oxblood); padding: 34px 24px 30px; text-align: center; }
-  .wmhq-footer-inner { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center; }
-  .wmhq-footer p { margin: 0; }
-  .wmhq-footer-legal { max-width: 640px; font-size: 11px; line-height: 1.65; color: var(--on-dark-quiet); padding-bottom: 6px; }
-  .wmhq-footer-copy, .wmhq-footer a { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; line-height: 1.8; text-transform: uppercase; }
-  .wmhq-footer-copy { color: var(--on-dark-soft); }
-  .wmhq-footer-links, .wmhq-footer-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
-  .wmhq-footer a { color: var(--on-dark-quiet); text-decoration: none; }
-  .wmhq-footer a:hover { color: var(--blush); }
+  .wmhq-footer {
+    background: var(--oxblood); padding: 12px 24px; font-size: 11px; line-height: 1.5; text-align: center;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
+  }
+  .wmhq-footer p { margin: 0; color: var(--on-dark-soft); }
+  .wmhq-footer a { color: var(--blush); text-decoration: underline; text-underline-offset: 3px; }
+  .wmhq-footer a:hover { color: var(--parchment); }
 
   /* Phones: voice notes first, phase card underneath */
   @media (max-width: 860px) {
@@ -197,7 +195,9 @@ src="https://www.facebook.com/tr?id=1200253916991669&ev=PageView&noscript=1"
     .vd-card { padding: 22px 18px 18px; }
     .vd-card h3 { font-size: 19px; }
     .vd-player { gap: 10px; }
-    .wmhq-footer { padding: 30px 20px 28px; }
+    .wmhq-footer { padding: 16px 20px; }
+    .wmhq-footer p { flex-basis: 100%; }
+    .wmhq-footer a { padding: 4px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -233,21 +233,9 @@ src="https://www.facebook.com/tr?id=1200253916991669&ev=PageView&noscript=1"
 </div>
 
 <footer class="wmhq-footer">
-  <div class="wmhq-footer-inner">
-    <p class="wmhq-footer-legal">This work is the sole property of Jessica Marie Holdings Pty Ltd. You do not have permission to share, sublicense, distribute, duplicate, sell, licence, reproduce, or create derivative works from this material in any capacity. All intellectual property rights relating to this digital product are proprietary and reserved exclusively by Jessica Marie Holdings Pty Ltd.</p>
-    <p class="wmhq-footer-copy">&copy; <span id="footerYear"></span> Jessica Marie Holdings Pty Ltd. All rights reserved.</p>
-    <div class="wmhq-footer-links">
-      <a href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
-      <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy</a>
-    </div>
-    <div class="wmhq-footer-social">
-      <a href="https://www.instagram.com/jesspinili/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@jesspinili" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.youtube.com/@jesspinili" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://open.spotify.com/show/0dVGnR2Yoh3BhNO1CE7umD?si=a6a687b3bacf4e69" target="_blank" rel="noopener">Podcast</a>
-      <a href="https://substack.com/@jessicapinili" target="_blank" rel="noopener">Substack</a>
-    </div>
-  </div>
+  <p>&copy; <span id="footerYear"></span> Jessica Marie Holdings Pty Ltd. All rights reserved.</p>
+  <a href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms and conditions</a>
+  <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy policy</a>
 </footer>
 
 <script>
