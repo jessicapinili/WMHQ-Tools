@@ -3,448 +3,315 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Signature Series Builder | Woman Mastery HQ</title>
+<title>Signature Series Builder | Woman Mastery HQ™</title>
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --deep-red: #660810;
-  --dark-red: #3D0D0C;
-  --merlot: #3D0D0C;
-  --blush: #F2C6D0;
-  --stone: #f1ebeb;
-  --off-white: #f2f2f2;
-  --card-bg: #ffffff;
-  --card-soft: #f7f7f7;
-  --ink: #1a0a0a;
-  --muted: #7a5a5a;
-  --taupe: #7a5a5a;
-  --border: rgba(61,13,12,0.09);
-  --border-strong: rgba(61,13,12,0.2);
-  --green-ok: #4E8A52;
-  --vis-pastel: #FBEEE4;
-  --vis-deep: #B88A66;
+  /* WMHQ Vault palette (matches the Tools dashboard) */
+  --oxblood: #3B0100; --cocoa: #4A2420; --parchment: #F3ECE3; --blush: #F2C6D0; --pale-pink: #FAEDF1; --accent: #8D0004;
+  --page: #F0F0F0; --card-bg: #ffffff; --card-soft: #F8F5F2;
+  --ink: #141012; --muted: #7A6461;
+  --border: rgba(59,1,0,0.09); --border-strong: rgba(59,1,0,0.2); --card-line: rgba(215,149,165,0.45);
+  --on-dark-soft: rgba(243,236,227,0.62); --rule-dark: rgba(243,236,227,0.12);
+  /* Visibility phase: tint, shade, and text on the tint */
+  --pillar: #F8E9DD; --pillar-deep: #9A5B2C; --pillar-ink: #7F4820;
+  --f-head: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-body: "DM Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-* { box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--off-white);
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1.6;
-  margin: 0;
+  font-family: var(--f-body); font-size: 16px; line-height: 1.65;
+  background: var(--page); color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
-:focus-visible { outline: 2px solid var(--deep-red); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+/* Headlines: Arial Bold caps with an Instrument Serif italic word */
+.hero h1, .card h2 {
+  font-family: var(--f-head); font-weight: 700; text-transform: uppercase;
+  letter-spacing: -0.025em; line-height: 0.95; text-wrap: balance;
+}
+.hero h1 em, .card h2 em {
+  font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: none;
+  letter-spacing: 0; font-size: 1.14em; color: var(--oxblood);
 }
 
 /* ---------- hero ---------- */
-.hero {
-  background: var(--dark-red);
-  padding: 88px 24px 72px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(241,235,235,0.03) 80px);
-  pointer-events: none;
-}
-.hero-mast {
-  position: absolute; top: 26px; left: 30px;
-  z-index: 2; text-align: left; max-width: 60%;
-}
-.mast-name {
-  font-size: clamp(12px, 1.5vw, 15px); font-weight: 800;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--blush); margin: 0; line-height: 1.2;
-}
-.mast-tag {
-  font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em;
-  color: rgba(242,198,208,0.55); margin: 6px 0 0; line-height: 1.2;
-}
-.hero-inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
-.hero-eyebrow {
-  display: inline-block;
-  font-size: 10px; font-weight: 800;
-  letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--blush);
-  border: 1px solid rgba(242,198,208,0.3);
-  padding: 7px 18px; margin-bottom: 26px;
-}
-.hero h1 {
-  font-size: clamp(30px, 4.6vw, 52px);
-  font-weight: 800; letter-spacing: -0.02em;
-  line-height: 1.08; margin: 0 0 18px; color: var(--stone);
-}
-.hero h1 em { font-style: normal; color: var(--blush); }
-.hero-sub {
-  font-size: 15px; line-height: 1.65;
-  color: rgba(241,235,235,0.72);
-  max-width: 600px; margin: 0 auto 22px;
-}
-.hero-tag {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
-  text-transform: uppercase; color: rgba(242,198,208,0.6);
-  margin: 0 0 24px;
-}
-.hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
-.phase-chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(251,238,228,0.14); border-radius: 100px; padding: 7px 16px;
-}
-.phase-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--vis-pastel); flex-shrink: 0; }
-.phase-text {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--vis-pastel);
-}
+.hero { background: var(--oxblood); padding: 96px 40px 84px; text-align: center; position: relative; }
+.hero-wordmark { position: absolute; top: 26px; left: 30px; }
+.wm-logo { display: block; width: 46px; height: auto; }
+.hero h1 { font-size: clamp(38px, 7.2vw, 72px); color: var(--parchment); max-width: 920px; margin: 0 auto; }
+.hero h1 em { color: var(--blush); }
+.hero-sub { font-size: 16px; color: var(--on-dark-soft); max-width: 600px; margin: 22px auto 0; }
 
-/* ---------- body + cards ---------- */
-.body { max-width: 880px; margin: 0 auto; padding: 52px 24px 30px; }
+/* ---------- step menu ---------- */
+.stepnav { position: sticky; top: 0; z-index: 40; background: var(--oxblood); border-top: 1px solid var(--rule-dark); }
+.stepnav-inner { position: relative; max-width: 1000px; margin: 0 auto; padding: 0 16px; height: 54px; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.stepnav-inner::-webkit-scrollbar { display: none; }
+.stepnav button {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  color: var(--on-dark-soft); background: none; border: none; border-radius: 100px; padding: 8px 14px; min-height: 36px;
+  flex-shrink: 0; cursor: pointer;
+}
+.stepnav button:disabled { opacity: 0.5; cursor: default; }
+.stepnav button:not(:disabled):hover { color: var(--blush); }
+.stepnav button.active, .stepnav button.active:hover { background: var(--blush); color: var(--oxblood); }
+.stepnav button:focus-visible { outline-color: var(--blush); outline-offset: -2px; }
+@media (min-width: 720px) { .stepnav-inner { justify-content: center; } }
 
 /* ---------- page layout: sticky masterclass card beside the builder ---------- */
 .page-layout {
-  max-width: 1240px; margin: 0 auto; padding: 52px 24px 30px;
+  max-width: 1240px; margin: 0 auto; padding: 44px 24px 30px;
   display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: start;
 }
-.page-layout .body { max-width: none; margin: 0; padding: 0; }
-.class-card {
-  position: sticky; top: 24px;
-  background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-  overflow: hidden; box-shadow: 0 1px 2px rgba(61,13,12,0.03);
+.card, .class-card {
+  background: var(--card-bg); border: 1px solid var(--card-line);
+  box-shadow: 0 1px 2px rgba(59,1,0,0.04), 0 10px 24px -16px rgba(59,1,0,0.22);
 }
-.class-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--merlot); }
+
+/* Side masterclass card */
+.class-card { position: sticky; top: 78px; border-radius: 24px; overflow: hidden; }
+.class-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--oxblood); }
 .class-body { padding: 18px 20px 20px; }
-.class-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--vis-deep); }
-.class-title { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; color: var(--ink); margin: 6px 0 10px; }
-.class-desc { font-size: 13px; line-height: 1.65; color: var(--muted); }
-.class-runtime {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 700; color: var(--muted);
-  border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px;
+.class-eyebrow {
+  display: inline; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--oxblood); background: var(--blush); border-radius: 3px; padding: 2px 5px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.class-runtime strong { color: var(--vis-deep); }
+.class-title { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; margin: 6px 0 10px; }
+.class-desc { font-size: 13px; line-height: 1.65; color: var(--muted); }
+.class-toggle { display: none; }
+.class-runtime { display: flex; align-items: baseline; gap: 10px; font-size: 13px; white-space: nowrap; color: var(--muted); border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; }
+.class-runtime .cr-k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; }
+.class-runtime strong { font-weight: 600; color: var(--ink); }
 .class-cta {
   display: block; text-align: center; text-decoration: none; margin-top: 14px; white-space: nowrap;
-  background: var(--merlot); color: var(--stone); border-radius: 100px; padding: 10px 12px;
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  transition: background 0.2s ease;
+  background: var(--oxblood); color: var(--parchment); border-radius: 100px; padding: 12px 10px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background 0.16s ease, transform 0.12s ease;
 }
-.class-cta:hover { background: var(--deep-red); }
-
+.class-cta:hover { background: var(--cocoa); }
 @media (max-width: 1080px) {
   .page-layout { display: block; max-width: 880px; }
   .class-card { position: static; display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: center; margin-bottom: 28px; }
   .class-thumb { margin: 18px 0 18px 18px; width: calc(100% - 18px); border-radius: 10px; }
 }
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 36px 38px 38px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 2px rgba(61,13,12,0.03);
-  scroll-margin-top: 20px;
-}
-.card-num {
-  font-size: 10px; font-weight: 700;
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: var(--taupe); margin-bottom: 14px;
-}
-.card h2 {
-  font-size: clamp(22px, 2.8vw, 30px);
-  font-weight: 800; letter-spacing: -0.015em;
-  line-height: 1.15; margin: 0 0 8px; color: var(--ink);
-}
-.card-sub {
-  font-size: 14px; color: var(--muted);
-  margin: 0 0 26px; line-height: 1.6; max-width: 640px;
-}
-.card.is-locked { opacity: 0.55; }
-.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- cards ---------- */
+.card { border-radius: 32px; padding: 40px 40px 42px; margin-bottom: 20px; scroll-margin-top: 74px; }
+.card h2 { font-size: clamp(32px, 5.2vw, 52px); margin: 0 0 16px; }
+.card-sub { font-size: 15px; color: var(--cocoa); max-width: 640px; margin-bottom: 24px; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0 20px; }
+.card-head .btn-pill-ghost { flex-shrink: 0; }
 
 /* ---------- categories ---------- */
-.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .cat {
-  background: var(--card-soft); border: 1px solid var(--border);
-  border-radius: 14px; padding: 20px 16px; text-align: center;
-  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  background: var(--card-soft); border: 1px solid var(--border); border-radius: 18px;
+  padding: 16px 16px 18px; text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
+  display: flex; flex-direction: column; justify-content: flex-start;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
-.cat:hover { border-color: var(--border-strong); }
-.cat .cat-name {
-  display: block; font-size: 12px; font-weight: 800;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); margin-bottom: 7px;
-}
-.cat .cat-desc { display: block; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
-.cat[aria-pressed="true"] { background: var(--merlot); border-color: var(--merlot); }
-.cat[aria-pressed="true"] .cat-name { color: var(--stone); }
-.cat[aria-pressed="true"] .cat-desc { color: rgba(241,235,235,0.7); }
+.cat:hover { border-color: var(--oxblood); }
+.cat-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 3px; }
+.cat-desc { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.cat[aria-pressed="true"] { background: var(--pillar); border-color: var(--pillar-deep); }
+.cat[aria-pressed="true"] .cat-desc { color: var(--cocoa); }
 
 /* ---------- fields ---------- */
-label.fl {
-  display: block;
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--taupe); margin-bottom: 6px;
-}
-label.fl .req { color: var(--deep-red); }
+.var-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; align-items: start; }
+label.fl { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+label.fl .req { color: var(--accent); }
 input[type=text], textarea {
-  width: 100%;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px; color: var(--ink);
-  background: var(--card-soft);
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  padding: 10px 12px;
-  line-height: 1.5;
+  display: block; width: 100%; font-family: var(--f-body); font-size: 16px; line-height: 1.5; color: var(--ink);
+  background: var(--card-soft); border: 1px solid var(--border-strong);
 }
-textarea { resize: vertical; min-height: 120px; }
-textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
-.field { margin-bottom: 16px; }
-.hint { font-size: 11px; color: var(--muted); margin: 6px 0 0; line-height: 1.4; }
-.var-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+input[type=text] { height: 48px; border-radius: 100px; padding: 0 20px; }
+textarea { border-radius: 14px; padding: 12px 16px; resize: vertical; min-height: 140px; }
+textarea.ta-compact { min-height: 50px; resize: none; overflow: hidden; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+.hint { font-size: 12.5px; color: var(--muted); margin: 7px 0 0; line-height: 1.4; }
 
 /* ---------- titles ---------- */
 .title-list { display: flex; flex-direction: column; gap: 10px; }
 .title-row {
-  display: flex; align-items: flex-start; gap: 16px;
-  background: var(--card-soft); border: 1px solid var(--border);
-  border-radius: 14px; padding: 16px 18px; cursor: pointer;
-  font-family: 'DM Sans', sans-serif; text-align: left; width: 100%;
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px;
+  background: var(--card-soft); border: 1px solid var(--border); border-radius: 20px;
+  padding: 10px 12px 10px 20px; cursor: pointer; text-align: left;
 }
-.title-row:hover { border-color: var(--border-strong); }
-.title-row.sel { border-color: var(--merlot); background: #fff; }
-.title-num {
-  flex-shrink: 0; font-size: 15px; font-weight: 800;
-  color: var(--taupe); line-height: 1.4; min-width: 22px;
-}
-.title-row.sel .title-num { color: var(--deep-red); }
-.title-main { flex: 1; min-width: 0; }
-.title-text { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.35; }
-.title-tag {
-  display: inline-block; margin-top: 9px; border-radius: 100px;
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.18em;
-  text-transform: uppercase; padding: 4px 12px;
-  background: var(--vis-pastel); color: var(--vis-deep);
-}
-.copy-btn {
-  flex-shrink: 0; background: transparent; border: none; cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--muted); padding: 6px 0;
-}
-.copy-btn:hover { color: var(--deep-red); }
+.title-row:hover { border-color: var(--oxblood); }
+.title-row.sel { background: var(--pillar); border-color: var(--pillar-deep); cursor: default; }
+.title-num { flex-shrink: 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.title-row.sel .title-num { color: var(--pillar-ink); }
+.title-text { flex: 1; min-width: 0; font-size: 16px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
 
 /* ---------- beats ---------- */
-.beat {
-  background: var(--card-soft); border: 1px solid var(--border);
-  border-radius: 12px; padding: 20px 22px; margin-bottom: 14px;
-  position: relative;
-}
-.beat-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+.beat { background: var(--card-soft); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 10px; }
+.beat-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
 .beat-num {
-  flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
-  background: rgba(61,13,12,0.08); color: var(--merlot);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; font-weight: 800;
+  flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--pillar); color: var(--pillar-ink);
+  display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px;
 }
-.beat-label { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
-.beat-desc { font-size: 12px; color: var(--muted); margin: 3px 0 0; line-height: 1.45; }
-.beat input, .beat textarea { background: #fff; }
-.beat-link { margin-bottom: 14px; }
+.beat-meta { flex: 1; min-width: 0; }
+.beat-label { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; }
+.beat-desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.beat textarea { background: #fff; }
+.beat-link { margin-top: 14px; }
 
-/* ---------- export preview ---------- */
-.export-card {
-  border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden;
-  background: var(--card-soft);
-}
-.export-top { background: var(--merlot); padding: 22px 26px; text-align: center; }
-.export-top .et-eyebrow {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.24em;
-  text-transform: uppercase; color: var(--blush); margin: 0 0 6px;
-}
-.export-top .et-name {
-  font-size: 15px; font-weight: 700; letter-spacing: 0.04em;
-  color: var(--stone); margin: 0;
-}
-.export-body { padding: 32px 30px; }
-.export-badge-wrap { text-align: center; margin-bottom: 16px; }
-.export-badge {
-  display: inline-block; border-radius: 100px; padding: 5px 15px;
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em;
-  text-transform: uppercase; background: var(--merlot); color: var(--stone);
-}
-.export-title {
-  text-align: center; font-size: clamp(20px, 3.2vw, 28px); font-weight: 800;
-  letter-spacing: -0.015em; line-height: 1.2; color: var(--ink); margin: 0 0 24px;
-}
-.export-rule { width: 48px; height: 1px; background: var(--border-strong); margin: 0 auto 26px; }
+/* ---------- export card ---------- */
+.export-card { border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden; background: #fff; }
+.export-top { background: var(--oxblood); padding: 20px 24px; text-align: center; }
+.export-top .et-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blush); }
+.export-top .et-name { font-size: 14px; color: var(--parchment); margin-top: 3px; }
+.export-body { padding: 32px 30px 30px; }
+.export-badge-wrap { text-align: center; margin-bottom: 14px; }
+.export-badge { display: inline-block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pillar-ink); background: var(--pillar); border-radius: 3px; padding: 2px 7px; }
+.export-title { font-family: var(--f-head); font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; text-transform: uppercase; letter-spacing: -0.025em; line-height: 1; text-align: center; text-wrap: balance; overflow-wrap: anywhere; color: var(--oxblood); padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-strong); }
 .export-beat { margin-bottom: 20px; }
-.export-beat-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
-.export-beat-num {
-  width: 20px; height: 20px; border-radius: 50%; background: var(--merlot); color: var(--stone);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10px; font-weight: 700; flex-shrink: 0;
-}
-.export-beat-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
-  text-transform: uppercase; color: var(--deep-red);
-}
-.export-beat-text { font-size: 13.5px; line-height: 1.6; color: var(--ink); margin: 0; padding-left: 29px; white-space: pre-wrap; }
-.export-foot { background: #E8E2E2; padding: 12px 26px; text-align: center; }
-.export-foot p {
-  margin: 0; font-size: 9.5px; font-weight: 700; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--merlot);
-}
-.export-empty { font-size: 13px; color: var(--muted); text-align: center; margin: 0; }
+.export-beat:last-child { margin-bottom: 0; }
+.export-beat-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pillar-ink); }
+.export-beat-text { font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.export-foot { background: var(--parchment); padding: 11px 24px; text-align: center; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oxblood); }
+.export-empty { font-size: 14px; color: var(--muted); text-align: center; }
 
 /* ---------- buttons ---------- */
-.btn-pill-dark {
-  padding: 14px 32px; background: var(--merlot); color: var(--stone);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; border: none; border-radius: 100px; cursor: pointer;
+.btn-pill-dark, .btn-pill-ghost, .btn-mini {
+  font-family: var(--mono); font-weight: 400; text-transform: uppercase; letter-spacing: 0.14em;
+  border-radius: 100px; cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
 }
-.btn-pill-dark:hover { background: var(--deep-red); }
+.btn-pill-dark { min-height: 44px; padding: 14px 30px; font-size: 11px; background: var(--oxblood); color: var(--parchment); border: none; }
+.btn-pill-dark:not(:disabled):hover { background: var(--cocoa); }
 .btn-pill-dark:disabled { opacity: 0.4; cursor: not-allowed; }
-.btn-pill-ghost {
-  padding: 12px 24px; background: transparent; color: var(--merlot);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; border: 1px solid rgba(61,13,12,0.2); border-radius: 100px; cursor: pointer;
-}
-.btn-pill-ghost:hover { border-color: var(--merlot); }
-.btn-pill-light {
-  padding: 10px 20px; background: transparent; color: var(--blush);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; border: 1px solid rgba(242,198,208,0.35); border-radius: 100px; cursor: pointer;
-}
-.btn-pill-light:hover { background: rgba(242,198,208,0.1); }
-.btn-underline {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--merlot);
-  text-decoration: none; border-bottom: 1px solid var(--merlot); padding-bottom: 3px;
-  background: none; border-left: none; border-right: none; border-top: none;
-  cursor: pointer; font-family: 'DM Sans', sans-serif;
-}
-.btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 20px; }
+.btn-pill-ghost { min-height: 44px; padding: 12px 24px; font-size: 10.5px; background: transparent; color: var(--oxblood); border: 1px solid var(--border-strong); }
+.btn-mini { min-height: 36px; padding: 7px 15px; font-size: 10px; letter-spacing: 0.1em; flex-shrink: 0; background: #fff; color: var(--oxblood); border: 1px solid var(--border-strong); }
+.btn-pill-ghost:hover, .btn-mini:hover { border-color: var(--oxblood); }
+.btn-pill-dark:not(:disabled):active, .btn-pill-ghost:active, .btn-mini:active, .class-cta:active { transform: scale(0.97); }
+.text-link { font-family: var(--f-body); font-size: 14px; color: var(--accent); background: none; border: none; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+.link-row { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 
 /* ---------- misc ---------- */
-.save-note {
-  font-size: 11.5px; color: var(--muted); line-height: 1.6;
-  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
-}
-.locked-note { font-size: 12.5px; color: var(--muted); margin: 0; }
-.pdf-export-wrap { text-align: center; padding: 22px 24px 4px; }
-.pdf-disclaimer {
-  font-size: 10.5px; line-height: 1.6; color: var(--muted);
-  opacity: 0.55; max-width: 640px; margin: 36px auto 52px;
-  text-align: center; padding: 0 24px; font-weight: 400;
-}
+.save-note { font-size: 12px; line-height: 1.6; color: var(--muted); max-width: 640px; margin-top: 24px; }
+.start-over { text-align: center; padding: 14px 24px 0; }
+.pdf-disclaimer { font-size: 10.5px; line-height: 1.6; color: var(--muted); max-width: 640px; margin: 36px auto 52px; text-align: center; padding: 0 24px; }
 .toast {
-  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
-  background: var(--card-soft); color: var(--muted);
-  border: 1px solid var(--border-strong);
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-  padding: 11px 22px; border-radius: 100px; opacity: 0; pointer-events: none;
-  transition: opacity 0.25s ease; z-index: 40;
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 100;
+  width: max-content; max-width: calc(100vw - 32px); text-align: center;
+  background: var(--oxblood); color: var(--parchment); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em;
+  padding: 13px 24px; border-radius: 100px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
 }
 .toast.show { opacity: 1; }
-.hidden { display: none !important; }
 
 /* ---------- footer ---------- */
 .wmhq-footer {
   background: #3B0100; margin-top: 44px; padding: 12px 24px; font-size: 11px; line-height: 1.5; text-align: center;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
 }
-.wmhq-footer p { margin: 0; font-size: inherit; line-height: inherit; color: rgba(243,236,227,0.62); }
+.wmhq-footer p { color: rgba(243,236,227,0.62); }
 .wmhq-footer a { color: #F2C6D0; text-decoration: underline; text-underline-offset: 3px; }
 .wmhq-footer a:hover { color: #F3ECE3; }
-@media (max-width: 640px) {
-  .wmhq-footer { padding: 16px 20px; }
-  .wmhq-footer p { flex-basis: 100%; }
-  .wmhq-footer a { padding: 4px 0; }
-}
 /* The legal paragraph is kept for the saved PDF only */
 @media screen { .pdf-disclaimer { display: none; } }
 
-/* ---------- responsive ---------- */
-@media (max-width: 780px) {
-  .hero { padding: 96px 20px 56px; }
-  .hero-mast { top: 22px; left: 20px; }
-  .body { padding: 34px 16px 20px; }
-  .page-layout { padding: 34px 16px 20px; }
-  .card { padding: 26px 20px 28px; border-radius: 14px; }
-  .cat-grid { grid-template-columns: repeat(2, 1fr); }
-  .var-grid { grid-template-columns: repeat(2, 1fr); }
-  .export-body { padding: 24px 18px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
 }
-@media (max-width: 480px) {
-  .cat-grid, .var-grid { grid-template-columns: 1fr; }
-}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1240px) { .cat-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 780px) { .var-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) {
+  .hero { padding: 84px 20px 48px; }
+  .hero-wordmark { top: 20px; left: 16px; }
+  .wm-logo { width: 36px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 46px); }
+  .hero-sub { font-size: 15px; }
+  .page-layout { padding: 26px 16px 24px; }
+  .card { padding: 28px 20px 30px; border-radius: 24px; }
+  .card-head { display: block; }
+  .card-head .btn-pill-ghost { margin-bottom: 18px; }
+  .cat-grid { gap: 8px; }
+  .cat { padding: 13px 14px 14px; }
+  .cat-desc { font-size: 12.5px; }
+  .var-grid { grid-template-columns: 1fr; gap: 18px; }
+  .title-row { border-radius: 16px; padding: 10px 10px 10px 14px; gap: 10px; }
+  .beat { border-radius: 16px; padding: 16px 14px; }
+  .btn-mini { min-height: 40px; }
+  .btn-pill-dark, .btn-pill-ghost { width: 100%; min-height: 46px; }
+  .export-body { padding: 26px 20px; }
+  .link-row { flex-direction: column; align-items: flex-start; }
+  .wmhq-footer { padding: 16px 20px; }
+  .wmhq-footer p { flex-basis: 100%; }
+  .wmhq-footer a { padding: 4px 0; }
+
+  /* Masterclass card: the description folds away */
   .class-card { display: block; }
   .class-thumb { margin: 0; width: 100%; border-radius: 0; }
+  .class-toggle {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    background: none; border: none; border-top: 1px solid var(--border); cursor: pointer;
+    padding: 13px 0 1px; margin-top: 4px; text-align: left;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--oxblood);
+  }
+  .class-toggle svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.2s ease; }
+  .class-card.desc-open .class-toggle svg { transform: rotate(180deg); }
+  .class-descs { display: none; padding-top: 10px; }
+  .class-card.desc-open .class-descs { display: block; }
 }
 
 /* ---------- print: only the export card ---------- */
 @media print {
   @page { margin: 14mm 12mm; size: A4; }
-  body { background: #fff !important; font-size: 10.5pt; }
-  .hero, .wmhq-footer, .toast, .pdf-export-wrap, .save-note,
-  .card, .btn-pill-dark, .btn-pill-ghost, .btn-underline, .class-card { display: none !important; }
-  .page-layout { display: block !important; padding: 0 !important; }
-  #exportCardWrap, #exportCardWrap * { display: revert !important; }
-  #exportCardWrap {
-    display: block !important; max-width: 100% !important;
-    margin: 0 !important; padding: 0 !important;
-  }
-  .export-card { border: 1px solid #999 !important; page-break-inside: avoid; }
-  .export-top, .export-badge, .export-beat-num, .export-foot {
-    -webkit-print-color-adjust: exact; print-color-adjust: exact;
-  }
-  .export-beat { page-break-inside: avoid; }
-  .pdf-disclaimer { display: block !important; opacity: 0.5 !important; font-size: 7.5pt !important; margin: 18px auto 0 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; font-size: 10.5pt; }
+  .hero, .stepnav, .class-card, .start-over, .wmhq-footer, .toast,
+  .card:not(#step5), #step5 > *:not(#exportCardWrap) { display: none !important; }
+  .page-layout { display: block; max-width: none; padding: 0; }
+  #step5 { background: none; border: none; box-shadow: none; margin: 0; padding: 0; }
+  .export-card { overflow: visible; }
+  .export-top { border-radius: 19px 19px 0 0; }
+  .export-foot { border-radius: 0 0 19px 19px; }
+  .export-title { font-size: 24pt; }
+  .export-beat-head { break-after: avoid; }
+  .export-beat-text { font-size: 10.5pt; }
+  .pdf-disclaimer { font-size: 7.5pt; margin: 18px auto 0; break-inside: avoid; }
 }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="hero-mast">
-    <p class="mast-name">Woman Mastery HQ</p>
-    <p class="mast-tag">strategy. subconscious. mastery.</p>
-  </div>
-  <div class="hero-inner">
-    <h1>Signature <em>Series</em> Builder</h1>
-    <p class="hero-sub">Build a signature series your audience recognises and buys from.</p>
-    <div class="hero-actions">
-      <span class="phase-chip"><span class="phase-dot"></span><span class="phase-text">WMHQ Phase: Visibility</span></span>
-      <button class="btn-pill-light" type="button" onclick="startOver()">Start over</button>
-    </div>
-  </div>
+  <div class="hero-wordmark"><img class="wm-logo" src="data:image/png;base64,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" width="150" height="123" alt="Woman Mastery HQ™"></div>
+  <h1>Signature <em>Series</em> Builder</h1>
+  <p class="hero-sub">Build a signature series your audience recognises and buys from.</p>
 </header>
+
+<nav class="stepnav" aria-label="Steps">
+  <div class="stepnav-inner" id="stepnav"></div>
+</nav>
 
 <div class="page-layout">
   <aside class="class-card" aria-label="Complementing masterclass">
-    <img class="class-thumb" src="signature-series.jpg" width="720" height="405" alt="WMHQ Signature Masterclass: Build Your Signature Series">
+    <img class="class-thumb" src="training-cover.jpg" width="1280" height="720" alt="WMHQ Signature Masterclass: Build Your Signature Series">
     <div class="class-body">
       <div class="class-eyebrow">WMHQ Signature Masterclass</div>
       <h2 class="class-title">Build Your Signature Series</h2>
-      <p class="class-desc">Instead of guessing what to post, you’ll learn how to create a repeatable content system built around your core message, your perspective, and what your audience actually needs to hear to move closer to buying.</p>
-      <div class="class-runtime">&#9654; Runtime <strong>55 mins</strong></div>
+      <button type="button" class="class-toggle" id="classToggle" aria-expanded="false" aria-controls="classDescs">What you’ll learn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="class-descs" id="classDescs">
+        <p class="class-desc">Instead of guessing what to post, you’ll learn how to create a repeatable content system built around your core message, your perspective, and what your audience actually needs to hear to move closer to buying.</p>
+      </div>
+      <div class="class-runtime"><span class="cr-k">Runtime</span> <strong>55 mins</strong></div>
       <a class="class-cta" href="https://www.jessicapinili.com/login" target="_blank" rel="noopener">Watch the full class &#8599;</a>
     </div>
   </aside>
@@ -453,16 +320,14 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
 
   <!-- STEP 1 -->
   <section class="card" id="step1">
-    <div class="card-num">Step one</div>
-    <h2>Choose your category</h2>
+    <h2>Choose your <em>category</em></h2>
     <p class="card-sub">What energy does your series carry?</p>
     <div class="cat-grid" id="catGrid"></div>
   </section>
 
   <!-- STEP 2 -->
   <section class="card hidden" id="step2">
-    <div class="card-num">Step two</div>
-    <h2>Fill in your variables</h2>
+    <h2>Fill in your <em>variables</em></h2>
     <p class="card-sub">Only topic is required. Add more for stronger titles.</p>
     <div class="var-grid" id="varGrid"></div>
     <div class="btn-row">
@@ -474,30 +339,27 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
   <section class="card hidden" id="step3">
     <div class="card-head">
       <div>
-        <div class="card-num">Step three</div>
-        <h2 id="titlesHeading">Your 8 title options</h2>
+        <h2 id="titlesHeading">Your title <em>options</em></h2>
         <p class="card-sub" id="titlesSub">Pick the one that pulls.</p>
       </div>
       <button class="btn-pill-ghost" type="button" id="regenBtn" onclick="generate()">Show me another 8</button>
     </div>
     <div class="title-list" id="titleList"></div>
     <div class="btn-row hidden" id="changeWrap">
-      <button class="btn-underline" type="button" onclick="selectTitle(null)">Change selection</button>
+      <button class="btn-pill-ghost" type="button" onclick="selectTitle(null)">Change title</button>
     </div>
   </section>
 
   <!-- STEP 4 -->
   <section class="card hidden" id="step4">
-    <div class="card-num">Step four</div>
-    <h2>Build your episode</h2>
+    <h2>Build your <em>episode</em></h2>
     <p class="card-sub">Follow the 5 beat framework to craft a complete episode.</p>
     <div id="beatList"></div>
   </section>
 
   <!-- STEP 5 -->
   <section class="card hidden" id="step5">
-    <div class="card-num">Step five</div>
-    <h2>Export</h2>
+    <h2>Export your <em>episode</em></h2>
     <p class="card-sub">Save your episode as a styled PDF. Only the card below prints, so it comes out clean.</p>
     <div id="exportCardWrap"></div>
     <div class="btn-row">
@@ -508,20 +370,19 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
   </section>
 
   <section class="card">
-    <div class="card-num">Keep going</div>
-    <h2>Where to next</h2>
+    <h2>Where to <em>next</em></h2>
     <p class="card-sub">A series only compounds if you run it on a schedule. Take your five beats into the Vault trainings that match, and keep the rest of your visibility plan in one place.</p>
-    <div class="btn-row" style="gap:22px">
-      <a class="btn-underline" href="https://www.jessicapinili.com/login" target="_blank" rel="noopener">Open the WMHQ Vault</a>
-      <a class="btn-underline" href="https://womanmasteryhqportal.com" target="_blank" rel="noopener">Open your Personal Portal</a>
-      <a class="btn-underline" href="https://tools.womanmasteryhqportal.com/" target="_blank" rel="noopener">More WMHQ Tools</a>
+    <div class="link-row">
+      <a class="text-link" href="https://www.jessicapinili.com/login" target="_blank" rel="noopener">Open the WMHQ Vault</a>
+      <a class="text-link" href="https://womanmasteryhqportal.com" target="_blank" rel="noopener">Open your Personal Portal</a>
+      <a class="text-link" href="https://tools.womanmasteryhqportal.com/" target="_blank" rel="noopener">More WMHQ Tools</a>
     </div>
   </section>
 
 </main>
 </div>
 
-<div class="pdf-export-wrap">
+<div class="start-over">
   <button class="btn-pill-ghost" type="button" onclick="startOver()">Start over</button>
 </div>
 
@@ -533,7 +394,7 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
   <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy policy</a>
 </footer>
 
-<div class="toast" id="toast">Saved</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function () {
@@ -541,7 +402,7 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
 
   var STORE = 'wmhq-signature-series-v1';
 
-  var FORMULAS = {"educate": ["The [Topic] Breakdown", "[Topic] Decoded", "The Anatomy Of A [Topic]", "[Topic] Reverse-Engineered", "The [Topic] Math", "[Topic] In Plain English", "The [Topic] Mechanics", "How [Topic] Actually Works", "The [Topic] Operating System", "[Topic] From Zero", "The [Topic] Blueprint", "[Topic] Frame By Frame", "The [Topic] Audit", "[Topic] Under The Microscope", "The [Topic] Stripped Down", "[Topic] Without The Fluff", "The [Topic] Walk-Through", "[Topic] In [Number] Minutes", "The [Topic] Cheat Code", "[Topic] On A Napkin", "The [Topic] Blueprint Drop", "[Topic] In One Page", "The [Topic] Speed Read", "[Topic] Logic Map", "The [Topic] Field Guide", "[Topic] Behind The Build", "The [Topic] Diagnostic", "[Topic] Pulled Apart", "The [Topic] Prescription", "[Topic] X-Ray", "The [Topic] Skeleton", "[Topic] Ingredients List", "The [Topic] Recipe", "[Topic] Order Of Operations", "The [Topic] Sequence", "[Topic] Step Zero", "The [Topic] Pre-Game", "[Topic] Post-Game Analysis", "The [Topic] Replay", "[Topic] Slow Motion", "The [Topic] Zoom-In", "[Topic] Magnified", "The [Topic] Close Read", "[Topic] Fine Print", "The [Topic] Footnotes", "[Topic] In The Margins", "The [Topic] Asterisk", "[Topic] Lessons The Hard Way", "The [Topic] Hard Way Made Easy", "[Topic] Without The Bootcamp", "The [Topic] Crash Course", "[Topic] On A Coffee Break", "The [Topic] Lunch Break Lesson", "[Topic] In A Voice Note", "The [Topic] Voice Memo", "[Topic] On The Whiteboard", "The [Topic] Sticky Note", "[Topic] Drawn Out", "The [Topic] Sketch", "[Topic] Doodled", "The [Topic] Map", "[Topic] Topography", "The [Topic] Terrain", "[Topic] Lay Of The Land", "The [Topic] Field Notes", "[Topic] Lab Report", "The [Topic] Working Theory", "[Topic] Hypothesis", "The [Topic] Experiment", "[Topic] A/B Edition", "The [Topic] Test Drive", "[Topic] Demo Day", "The [Topic] Working Demo", "[Topic] Show & Tell", "The [Topic] Behind The Glass", "[Topic] In Use", "The [Topic] In Action", "[Topic] In The Wild", "The [Topic] Out In The Open", "[Topic] Up Close", "The [Topic] On The Ground", "[Topic] At Sea Level", "The [Topic] On The Floor", "[Topic] From The Trenches", "The [Topic] From The Floor", "[Topic] From The Front", "The [Topic] Frontline Lessons", "[Topic] From The Lab", "The [Topic] From The Studio", "[Topic] From The Workshop", "The [Topic] From The Garage", "[Topic] From The Kitchen Table", "The [Topic] From The Back Office", "[Topic] From The Floor Plan", "The [Topic] Floor Plan", "[Topic] Architecture", "The [Topic] Foundation", "[Topic] Structural Audit", "The [Topic] Load-Bearing Walls", "[Topic] Pillars", "The [Topic] Cornerstones", "[Topic] Building Blocks", "The [Topic] Stack", "[Topic] Tech Stack", "The [Topic] Tool Stack", "[Topic] Toolkit Tour", "The [Topic] Workshop Tour", "[Topic] Office Tour", "The [Topic] Warehouse Tour", "[Topic] Inventory", "The [Topic] Shelf Life", "[Topic] By The Numbers", "The [Topic] Receipts", "[Topic] In Data", "The [Topic] Dashboard Tour", "[Topic] Metrics That Actually Matter", "The [Topic] KPIs", "[Topic] Spreadsheet Edition", "The [Topic] Pivot Table", "[Topic] Worth Tracking", "The [Topic] Weekly Numbers", "[Topic] Monthly Math", "The [Topic] Quarterly Score", "[Topic] Yearly Reflection", "The [Topic] Decade Lesson", "[Topic] Lessons From [Number] Years", "The [Topic] Hindsight Edition", "[Topic] Things I Wish I Knew", "The [Topic] Things They Don't Teach", "[Topic] Skipped In School", "The [Topic] Missing Curriculum", "[Topic] Real-World Edition", "The [Topic] Practical Edition", "[Topic] Theory Vs Practice", "The [Topic] Working Knowledge", "[Topic] Street Smart Version", "The [Topic] Book Smart Version", "[Topic] For The Builder", "The [Topic] For The Operator", "[Topic] For The Buyer", "The [Topic] For The Seller", "[Topic] For The Maker", "The [Topic] For The Manager", "[Topic] For The Closer", "The [Topic] For The Owner", "[Topic] For The First-Timer", "The [Topic] For The Repeat Player", "[Topic] Common Sense Edition", "The [Topic] Uncommon Sense Edition", "[Topic] Made Obvious"], "inspire": ["Becoming [Identity]", "The [Identity] Era", "The Making Of [Identity]", "[Identity] In The Making", "The Rise Of [Identity]", "[Identity] Rising", "The [Identity] Awakening", "[Identity] Unlocked", "The [Identity] Upgrade", "[Identity] Reset", "The [Identity] Rebirth", "[Identity] Rewritten", "The [Identity] Reboot", "[Identity] Glow-Up", "The [Identity] Level-Up", "[Identity] Breakthrough", "The [Identity] Pivot", "[Identity] Crossover Era", "The [Identity] Threshold", "[Identity] Initiated", "The [Identity] Coronation", "[Identity] Crowned", "The [Identity] Throne Era", "[Identity] In Her Power", "The [Identity] Main Character Era", "[Identity] Center Stage", "The [Identity] Spotlight", "[Identity] Magnetic Era", "The [Identity] Radiant Era", "[Identity] Soft Power", "The [Identity] Quiet Confidence", "[Identity] Loud Confidence", "The [Identity] Calm Certainty", "[Identity] Unbothered Era", "The [Identity] Unshakeable", "[Identity] Settled", "The [Identity] Regulated Era", "[Identity] Rooted", "The [Identity] Anchored", "[Identity] Receiving Era", "The [Identity] Allowing Era", "[Identity] Softer", "The [Identity] Bolder", "[Identity] Brighter", "The [Identity] Higher Self", "[Identity] Future Self Notes", "The [Identity] Timeline Jump", "[Identity] Diary", "The [Identity] Confessions", "Notes From A [Identity]", "Letters To [Identity]", "The [Identity] Memoirs", "[Identity] Chronicles", "The [Identity] Journal", "[Identity] Pages", "The [Identity] Field Notes", "[Identity] Dispatches", "The [Identity] Voice Memos", "[Identity] Sticky Notes", "The [Identity] Margin Notes", "[Identity] Between The Lines", "The [Identity] Off Stage", "[Identity] After Hours", "The [Identity] Late-Night Notes", "[Identity] Sunday Pages", "The [Identity] 2am Thoughts", "[Identity] Shower Thoughts", "The [Identity] Walking Thoughts", "[Identity] Honest Pages", "The [Identity] Real Talk", "From [Identity] To [Outcome]", "The [Outcome] Transformation", "[Outcome] Arc", "The [Outcome] Shift", "[Outcome] Before & After", "The [Outcome] Then Vs Now", "[Outcome] Old Me / New Me", "The [Outcome] Past Self Letters", "[Outcome] Future Self Letters", "The [Outcome] Year One Reflections", "[Outcome] Five Years Later", "The [Outcome] Quiet Revolution", "[Outcome] Inner Work", "The [Outcome] Deep Work", "[Outcome] Slow Shift", "The [Outcome] Overnight Shift", "[Outcome] Receipts Of Change", "The [Outcome] Proof I'm Different Now", "[Outcome] New Life, Quietly", "The [Outcome] Coming Home", "[Outcome] Finding Her Again", "The [Outcome] Soft Return", "[Outcome] Loud Return", "The [Outcome] Strategic Return", "[Outcome] Rebuild Arc", "The [Outcome] Under Construction", "[Outcome] In Transition", "The [Outcome] Messy Middle", "[Outcome] Mid-Pivot", "The [Outcome] Cocoon Era", "[Outcome] Phoenix Era", "The [Outcome] After The Fall", "[Outcome] After The Unraveling", "The [Outcome] Movement", "The [Outcome] Collective", "The [Outcome] Society", "The [Outcome] Room", "The [Outcome] Council", "The [Outcome] Mastermind", "The [Outcome] Inner Circle", "The [Outcome] Higher Table", "The [Outcome] Front Row", "The [Outcome] Back Room", "The [Outcome] Manifesto", "The [Outcome] Declaration", "The [Outcome] Charter", "The [Outcome] Pledge", "The [Outcome] Revolution", "The [Outcome] Quiet Rebellion", "The [Outcome] Renaissance", "The [Outcome] New Wave", "[Identity] Doesn't [Outcome]", "[Identity] Doesn't Beg", "[Identity] Doesn't Chase", "[Identity] Doesn't Shrink", "[Identity] Doesn't Apologize For Wanting More", "[Identity] Doesn't Wait To Be Chosen", "[Identity] Choose Themselves", "[Identity] Back Themselves", "[Identity] Bet On Themselves", "[Identity] Stand On Business", "[Identity] Take The Seat", "Permission To [Outcome]", "The Permission Slip", "[Identity] Granted", "The [Outcome] Allowance", "[Identity] Said Yes To Herself", "The [Outcome] Self-Choice", "[Identity] Came Home To Herself", "The [Outcome] Self-Trust", "[Outcome] Season", "The [Outcome] Era", "[Outcome] Chapter", "The [Outcome] Volume", "[Outcome] Building Season", "The [Outcome] Harvest Season", "[Outcome] Bloom Season", "The [Outcome] Receiving Season", "[Outcome] Quiet Power Year", "The [Outcome] Generational Chapter"], "intrigue": ["The [Topic] Nobody Talks About", "The [Topic] No One Sees", "What You Don't See About [Topic]", "The Hidden Side Of [Topic]", "[Topic] Behind Closed Doors", "The [Topic] Behind The Curtain", "[Topic] Behind The Brand", "The [Topic] Under The Hood", "[Topic] Beneath The Surface", "The [Topic] Inside Layer", "[Topic] Behind The Polish", "The [Topic] Behind The Numbers", "[Topic] Behind The Headline", "The [Topic] Behind The Highlight Reel", "[Topic] Behind The Receipt", "The [Topic] Before The Launch", "[Topic] Before The Rise", "The [Topic] Before The Fall", "[Topic] Between The Lines", "The [Topic] Between The Meetings", "[Topic] Off Camera", "The [Topic] Off The Record", "[Topic] Off The Books", "The [Topic] Off-Menu", "[Topic] After Hours", "The [Topic] After Dark", "[Topic] Late-Night Files", "The [Topic] Inside Access", "[Topic] Backstage Pass", "The Part They Don't Show About [Topic]", "The [Topic] Secrets", "[Topic] Industry Secrets", "The [Topic] Trade Secrets", "[Topic] Best-Kept Secrets", "The [Topic] Open Secret", "[Topic] Secret Weapon", "The [Topic] Secret Sauce", "[Topic] Secret Menu", "The [Topic] Confessions", "[Topic] Real Talk", "The [Topic] Quiet Part Out Loud", "[Topic] Said The Thing", "The [Topic] Whistleblower", "[Topic] Mask Off", "The [Topic] Gloves Off", "[Topic] Uncensored", "The [Topic] Uncut", "[Topic] Raw Footage", "The [Topic] Director's Cut", "[Topic] Deleted Scenes", "The [Topic] Outtakes", "[Topic] Things I Almost Didn't Say", "The [Topic] Won't Post Elsewhere", "[Topic] Only Here", "The [Topic] Insider Scoop", "[Topic] Leaked Memo", "The [Topic] Internal Memo", "[Topic] Overheard", "The [Topic] Paradox", "[Topic] Plot Twist", "The [Topic] Doesn't Add Up", "[Topic] Math Ain't Mathing", "The [Topic] Big Lie", "[Topic] Polite Fiction", "The [Topic] We All Pretend", "[Topic] Story That's Not Real", "The [Topic] Backwards Truth", "[Topic] Upside Down", "The [Topic] Other Side", "[Topic] Third Option", "The [Topic] Missing Variable", "[Topic] Missing Piece", "The [Topic] Skipped Step", "[Topic] Outlier", "The [Topic] Curious Case", "[Topic] Cold Case", "The [Topic] Open Loop", "What Nobody Says About [Topic]", "What They Won't Tell You About [Topic]", "The [Topic] Unsaid", "[Topic] Off Limits", "The [Topic] Taboo", "[Topic] Third Rail", "The [Topic] Elephant In The Room", "[Topic] Whispered Truth", "The [Topic] Only Said At Dinner", "[Topic] Can't Post On LinkedIn", "The [Topic] Too Real For The Grid", "[Topic] Not Brand-Safe", "The [Topic] Hot Take", "[Topic] Spicy Take", "The [Topic] Someone Has To Say It", "[Topic] We're All Thinking", "The [Topic] Group Chat Truth", "[Topic] Only In The Back Room", "The [Topic] Unwritten Rules", "[Topic] Invisible Rules", "The [Topic] Insider Code", "[Topic] Coded Behavior", "The [Topic] Red Flags", "[Topic] Warning Signs", "The [Topic] Expos√©", "[Topic] Unmasked", "The [Topic] Scam", "[Topic] Grift", "The [Topic] Frauds Exposed", "[Topic] Knockoffs", "The [Topic] Impostors", "[Topic] Called Out", "The [Topic] Receipts Drop", "[Topic] Caught In 4K", "The [Topic] Evidence Board", "[Topic] Paper Trail", "The [Topic] Side-Eye Files", "[Topic] Watch List", "The [Topic] Avoid List", "[Topic] Common Traps", "The [Topic] Bait & Switch", "[Topic] Fine Print Exposed", "The [Topic] Underground", "[Topic] Whisper Network", "The [Topic] Quiet Power Players", "[Topic] Hidden Hands", "The [Topic] Real Decision Makers", "[Topic] Gatekeepers Exposed", "The [Topic] Off The Grid", "[Topic] Hidden Gems", "The [Topic] Members-Only", "[Topic] Behind The Velvet Rope", "The [Topic] Behind The Paywall", "[Topic] OG Secrets", "The [Topic] Veteran Files", "[Topic] Industry Lore", "The [Topic] Cautionary Tales", "[Topic] Forbidden Tactics", "The [Topic] Files", "[Topic] Dossier", "The [Topic] Black Book", "[Topic] Confidential", "The [Topic] Redacted Pages", "[Topic] Recovered Drafts", "The [Topic] Deleted Folder", "[Topic] Found Footage", "The [Topic] Lost Episode", "[Topic] Pulled From The Vault", "The [Topic] Vault Open", "[Topic] Why I Walked Away", "The [Topic] Lie I Used To Tell", "[Topic] Reformed", "The [Topic] I'd Never Recommend Again"], "entertain": ["POV: You're A [Identity]", "POV: [Identity] Enters The Chat", "POV: [Identity] Opens The Laptop", "POV: [Identity] Pulls Up", "POV: You're The Only [Identity] In The Room", "POV: You Just Became [Identity]", "POV: [Identity] Says No", "POV: [Identity] Says Yes", "POV: [Identity] Charges More", "POV: [Identity] Walks Away From The Deal", "POV: [Identity] Fires The Client", "POV: [Identity] Hires The Help", "POV: [Identity] Takes The Day Off", "POV: [Identity] Doesn't Reply", "POV: [Identity] Replies All", "POV: [Identity] Sends The Voice Note", "POV: [Identity] Has Two Phones", "POV: [Identity] Has Two Inboxes", "POV: [Identity] Sees The Bank Account", "POV: [Identity] Reads Her Own Reviews", "[Identity] Reacts To [Topic]", "[Identity] Reviews [Topic]", "[Identity] Rates [Topic]", "[Identity] Roasts [Topic]", "[Identity] Reads [Topic]", "[Identity] Tries [Topic]", "[Identity] Quits [Topic] For 30 Days", "[Identity] Swaps [Topic] For [Outcome]", "[Identity] Audits [Topic]", "[Identity] Side-Eyes [Topic]", "[Identity] Is Obsessed With [Topic]", "[Identity] Is Over [Topic]", "The [Identity] Co-Sign", "[Identity] Endorsement", "The [Identity] Veto", "[Identity] Honest Review", "The [Identity] Brutal Review", "[Identity] Star Rating", "The [Identity] Red Flag Rating", "[Identity] Green Flag Rating", "The [Identity] Ick Meter", "[Identity] Group Chat Reviews", "The [Identity] Hot Take Reviews", "The [Topic] Tier List", "[Topic] Rated S To F", "The [Topic] Power Rankings", "[Topic] Leaderboard", "The [Topic] Top Ten", "[Topic] Hot Or Not", "The [Topic] Bracket", "[Topic] Tournament", "The [Topic] Draft", "[Topic] MVP Of The Month", "The [Topic] Biggest Glow-Up", "[Topic] Biggest Flop", "The [Topic] Hall Of Fame", "[Topic] Hall Of Shame", "The [Topic] Hall Of Mid", "[Topic] Underrated List", "The [Topic] Overrated List", "[Topic] Sleeper Hits", "The [Topic] Cult Classics", "[Topic] Comeback List", "The [Topic] GOAT Debate", "The [Identity] Starter Pack", "[Identity] Archetypes", "The [Identity] Personality Types", "[Identity] Spectrum", "The [Identity] Vibe Check", "[Identity] Mood Board", "The [Identity] Aesthetic", "[Identity] Core", "The [Identity] Era Explained", "[Identity] Energy Rankings", "The [Identity] Signs You Are One", "[Identity] Kind Of Girl", "The [Identity] Brand Type", "[Identity] Math", "The [Identity] Logic", "[Identity] Routine", "The [Identity] Day In The Life", "[Identity] Launch Day", "The [Identity] Worst Day", "[Identity] Boss Mode", "The [Topic] Drama", "[Topic] Beef", "The [Topic] Feud Timeline", "[Topic] Falling Out", "The [Topic] Cold War", "[Topic] Subtweet Saga", "The [Topic] Shade Olympics", "[Topic] Group Chat Saga", "The [Topic] Group Chat Leaks", "[Topic] Overheard At [Outcome]", "The [Topic] Backstage Drama", "[Topic] Tea Time", "The [Topic] Hot Tea", "[Topic] Receipts Show", "The [Topic] Caught Slippin'", "[Topic] Unhinged Hall Of Fame", "The [Topic] Spiral", "[Topic] Power Play", "The [Topic] Hostile Takeover", "[Topic] Boardroom Drama", "[Topic] Storytime", "The [Topic] Full Saga", "[Topic] Origin Story", "The [Topic] How It Started Vs How It's Going", "[Topic] Underdog Origin", "The [Topic] Villain Origin", "[Topic] Side Quest", "The [Topic] Main Character Arc", "[Topic] Redemption Arc", "The [Topic] Comeback Arc", "[Topic] Healing Arc", "The [Topic] Toxic Era", "[Topic] Soft Era", "The [Topic] Boss Era", "[Topic] Bag Era", "The [Topic] Broke Era", "[Topic] Quiet Era", "The [Topic] Loud Era", "[Topic] Villain Era", "The [Topic] Cinematic Universe", "[Topic] The Movie", "The [Topic] The Series", "[Topic] The Podcast", "The [Topic] Reality Show", "[Topic] Hot Sheet", "The [Topic] Watercooler", "[Topic] Late Night Show", "The [Topic] Morning Briefing", "[Topic] Friday Drop", "The [Topic] Sunday Special", "[Topic] Breaking News", "The [Topic] Editor's Note", "[Topic] Special Guest", "The [Topic] Surprise Drop", "The [Topic] Simulator", "[Topic] Speedrun", "The [Topic] Final Boss", "[Topic] Cheat Codes", "The [Topic] Easter Eggs", "[Topic] Boss Level", "The [Topic] What's In My Stack", "[Topic] What's In My Calendar", "The [Topic] Show Me The Numbers", "[Topic] Choose Your Own Adventure", "The [Topic] Pick A Lane", "[Topic] Who Did It Better"]};
+  var FORMULAS = {"educate": ["The [Topic] Breakdown", "[Topic] Decoded", "The Anatomy Of A [Topic]", "[Topic] Reverse-Engineered", "The [Topic] Math", "[Topic] In Plain English", "The [Topic] Mechanics", "How [Topic] Actually Works", "The [Topic] Operating System", "[Topic] From Zero", "The [Topic] Blueprint", "[Topic] Frame By Frame", "The [Topic] Audit", "[Topic] Under The Microscope", "The [Topic] Stripped Down", "[Topic] Without The Fluff", "The [Topic] Walk-Through", "[Topic] In [Number] Minutes", "The [Topic] Cheat Code", "[Topic] On A Napkin", "The [Topic] Blueprint Drop", "[Topic] In One Page", "The [Topic] Speed Read", "[Topic] Logic Map", "The [Topic] Field Guide", "[Topic] Behind The Build", "The [Topic] Diagnostic", "[Topic] Pulled Apart", "The [Topic] Prescription", "[Topic] X-Ray", "The [Topic] Skeleton", "[Topic] Ingredients List", "The [Topic] Recipe", "[Topic] Order Of Operations", "The [Topic] Sequence", "[Topic] Step Zero", "The [Topic] Pre-Game", "[Topic] Post-Game Analysis", "The [Topic] Replay", "[Topic] Slow Motion", "The [Topic] Zoom-In", "[Topic] Magnified", "The [Topic] Close Read", "[Topic] Fine Print", "The [Topic] Footnotes", "[Topic] In The Margins", "The [Topic] Asterisk", "[Topic] Lessons The Hard Way", "The [Topic] Hard Way Made Easy", "[Topic] Without The Bootcamp", "The [Topic] Crash Course", "[Topic] On A Coffee Break", "The [Topic] Lunch Break Lesson", "[Topic] In A Voice Note", "The [Topic] Voice Memo", "[Topic] On The Whiteboard", "The [Topic] Sticky Note", "[Topic] Drawn Out", "The [Topic] Sketch", "[Topic] Doodled", "The [Topic] Map", "[Topic] Topography", "The [Topic] Terrain", "[Topic] Lay Of The Land", "The [Topic] Field Notes", "[Topic] Lab Report", "The [Topic] Working Theory", "[Topic] Hypothesis", "The [Topic] Experiment", "[Topic] A/B Edition", "The [Topic] Test Drive", "[Topic] Demo Day", "The [Topic] Working Demo", "[Topic] Show & Tell", "The [Topic] Behind The Glass", "[Topic] In Use", "The [Topic] In Action", "[Topic] In The Wild", "The [Topic] Out In The Open", "[Topic] Up Close", "The [Topic] On The Ground", "[Topic] At Sea Level", "The [Topic] On The Floor", "[Topic] From The Trenches", "The [Topic] From The Floor", "[Topic] From The Front", "The [Topic] Frontline Lessons", "[Topic] From The Lab", "The [Topic] From The Studio", "[Topic] From The Workshop", "The [Topic] From The Garage", "[Topic] From The Kitchen Table", "The [Topic] From The Back Office", "[Topic] From The Floor Plan", "The [Topic] Floor Plan", "[Topic] Architecture", "The [Topic] Foundation", "[Topic] Structural Audit", "The [Topic] Load-Bearing Walls", "[Topic] Pillars", "The [Topic] Cornerstones", "[Topic] Building Blocks", "The [Topic] Stack", "[Topic] Tech Stack", "The [Topic] Tool Stack", "[Topic] Toolkit Tour", "The [Topic] Workshop Tour", "[Topic] Office Tour", "The [Topic] Warehouse Tour", "[Topic] Inventory", "The [Topic] Shelf Life", "[Topic] By The Numbers", "The [Topic] Receipts", "[Topic] In Data", "The [Topic] Dashboard Tour", "[Topic] Metrics That Actually Matter", "The [Topic] KPIs", "[Topic] Spreadsheet Edition", "The [Topic] Pivot Table", "[Topic] Worth Tracking", "The [Topic] Weekly Numbers", "[Topic] Monthly Math", "The [Topic] Quarterly Score", "[Topic] Yearly Reflection", "The [Topic] Decade Lesson", "[Topic] Lessons From [Number] Years", "The [Topic] Hindsight Edition", "[Topic] Things I Wish I Knew", "The [Topic] Things They Don't Teach", "[Topic] Skipped In School", "The [Topic] Missing Curriculum", "[Topic] Real-World Edition", "The [Topic] Practical Edition", "[Topic] Theory Vs Practice", "The [Topic] Working Knowledge", "[Topic] Street Smart Version", "The [Topic] Book Smart Version", "[Topic] For The Builder", "The [Topic] For The Operator", "[Topic] For The Buyer", "The [Topic] For The Seller", "[Topic] For The Maker", "The [Topic] For The Manager", "[Topic] For The Closer", "The [Topic] For The Owner", "[Topic] For The First-Timer", "The [Topic] For The Repeat Player", "[Topic] Common Sense Edition", "The [Topic] Uncommon Sense Edition", "[Topic] Made Obvious", "How To [Verb] [Topic]", "[Verb] [Topic] From Scratch", "[Verb] [Topic] Without The Overwhelm", "[Topic] For [Niche]", "The [Niche] Guide To [Topic]", "[Topic] In [Niche], Explained", "[Topic] In [Number] Steps", "[Number] [Topic] Mistakes To Fix First", "The [Identity] Guide To [Topic]", "[Topic] For The [Identity]", "From [Topic] To [Outcome]", "How [Topic] Leads To [Outcome]"], "inspire": ["Becoming [Identity]", "The [Identity] Era", "The Making Of [Identity]", "[Identity] In The Making", "The Rise Of [Identity]", "[Identity] Rising", "The [Identity] Awakening", "[Identity] Unlocked", "The [Identity] Upgrade", "[Identity] Reset", "The [Identity] Rebirth", "[Identity] Rewritten", "The [Identity] Reboot", "[Identity] Glow-Up", "The [Identity] Level-Up", "[Identity] Breakthrough", "The [Identity] Pivot", "[Identity] Crossover Era", "The [Identity] Threshold", "[Identity] Initiated", "The [Identity] Coronation", "[Identity] Crowned", "The [Identity] Throne Era", "[Identity] In Her Power", "The [Identity] Main Character Era", "[Identity] Center Stage", "The [Identity] Spotlight", "[Identity] Magnetic Era", "The [Identity] Radiant Era", "[Identity] Soft Power", "The [Identity] Quiet Confidence", "[Identity] Loud Confidence", "The [Identity] Calm Certainty", "[Identity] Unbothered Era", "The [Identity] Unshakeable", "[Identity] Settled", "The [Identity] Regulated Era", "[Identity] Rooted", "The [Identity] Anchored", "[Identity] Receiving Era", "The [Identity] Allowing Era", "[Identity] Softer", "The [Identity] Bolder", "[Identity] Brighter", "The [Identity] Higher Self", "[Identity] Future Self Notes", "The [Identity] Timeline Jump", "[Identity] Diary", "The [Identity] Confessions", "Notes From A [Identity]", "Letters To [Identity]", "The [Identity] Memoirs", "[Identity] Chronicles", "The [Identity] Journal", "[Identity] Pages", "The [Identity] Field Notes", "[Identity] Dispatches", "The [Identity] Voice Memos", "[Identity] Sticky Notes", "The [Identity] Margin Notes", "[Identity] Between The Lines", "The [Identity] Off Stage", "[Identity] After Hours", "The [Identity] Late-Night Notes", "[Identity] Sunday Pages", "The [Identity] 2am Thoughts", "[Identity] Shower Thoughts", "The [Identity] Walking Thoughts", "[Identity] Honest Pages", "The [Identity] Real Talk", "From [Identity] To [Outcome]", "The [Outcome] Transformation", "[Outcome] Arc", "The [Outcome] Shift", "[Outcome] Before & After", "The [Outcome] Then Vs Now", "[Outcome] Old Me / New Me", "The [Outcome] Past Self Letters", "[Outcome] Future Self Letters", "The [Outcome] Year One Reflections", "[Outcome] Five Years Later", "The [Outcome] Quiet Revolution", "[Outcome] Inner Work", "The [Outcome] Deep Work", "[Outcome] Slow Shift", "The [Outcome] Overnight Shift", "[Outcome] Receipts Of Change", "The [Outcome] Proof I'm Different Now", "[Outcome] New Life, Quietly", "The [Outcome] Coming Home", "[Outcome] Finding Her Again", "The [Outcome] Soft Return", "[Outcome] Loud Return", "The [Outcome] Strategic Return", "[Outcome] Rebuild Arc", "The [Outcome] Under Construction", "[Outcome] In Transition", "The [Outcome] Messy Middle", "[Outcome] Mid-Pivot", "The [Outcome] Cocoon Era", "[Outcome] Phoenix Era", "The [Outcome] After The Fall", "[Outcome] After The Unraveling", "The [Outcome] Movement", "The [Outcome] Collective", "The [Outcome] Society", "The [Outcome] Room", "The [Outcome] Council", "The [Outcome] Mastermind", "The [Outcome] Inner Circle", "The [Outcome] Higher Table", "The [Outcome] Front Row", "The [Outcome] Back Room", "The [Outcome] Manifesto", "The [Outcome] Declaration", "The [Outcome] Charter", "The [Outcome] Pledge", "The [Outcome] Revolution", "The [Outcome] Quiet Rebellion", "The [Outcome] Renaissance", "The [Outcome] New Wave", "[Identity] Doesn't Wait For [Outcome]", "[Identity] Doesn't Beg", "[Identity] Doesn't Chase", "[Identity] Doesn't Shrink", "[Identity] Doesn't Apologize For Wanting More", "[Identity] Doesn't Wait To Be Chosen", "[Identity] Choose Themselves", "[Identity] Back Themselves", "[Identity] Bet On Themselves", "[Identity] Stand On Business", "[Identity] Take The Seat", "Permission To Want [Outcome]", "The Permission Slip", "[Identity] Granted", "The [Outcome] Allowance", "[Identity] Said Yes To Herself", "The [Outcome] Self-Choice", "[Identity] Came Home To Herself", "The [Outcome] Self-Trust", "[Outcome] Season", "The [Outcome] Era", "[Outcome] Chapter", "The [Outcome] Volume", "[Outcome] Building Season", "The [Outcome] Harvest Season", "[Outcome] Bloom Season", "The [Outcome] Receiving Season", "[Outcome] Quiet Power Year", "The [Outcome] Generational Chapter", "The [Topic] Awakening", "[Topic] Unlocked", "The [Topic] Rebirth", "[Topic] Rewritten", "The [Topic] Shift", "[Topic] Glow-Up", "The [Topic] Level-Up", "[Topic] Breakthrough", "The [Topic] Turning Point", "[Topic] Before & After", "The [Topic] Then Vs Now", "[Topic] Old Me / New Me", "The [Topic] Quiet Revolution", "[Topic] Inner Work", "The [Topic] Messy Middle", "[Topic] Rebuild Arc", "The [Topic] Homecoming", "[Topic] Letters To My Past Self", "The [Topic] Diaries", "[Topic] Honest Pages", "The [Topic] Permission Slip", "[Topic] On My Own Terms", "The [Topic] Manifesto", "[Topic] Bloom Season", "Permission To [Verb] [Topic]", "She Decided To [Verb] [Topic]", "The Year I Chose To [Verb] [Topic]", "The [Topic] Shift In [Niche]", "The New Era Of [Niche]", "The [Niche] Awakening", "[Number] [Topic] Lessons That Changed Me", "[Number] Letters To My Past Self About [Topic]"], "intrigue": ["The [Topic] Nobody Talks About", "The [Topic] No One Sees", "What You Don't See About [Topic]", "The Hidden Side Of [Topic]", "[Topic] Behind Closed Doors", "The [Topic] Behind The Curtain", "[Topic] Behind The Brand", "The [Topic] Under The Hood", "[Topic] Beneath The Surface", "The [Topic] Inside Layer", "[Topic] Behind The Polish", "The [Topic] Behind The Numbers", "[Topic] Behind The Headline", "The [Topic] Behind The Highlight Reel", "[Topic] Behind The Receipt", "The [Topic] Before The Launch", "[Topic] Before The Rise", "The [Topic] Before The Fall", "[Topic] Between The Lines", "The [Topic] Between The Meetings", "[Topic] Off Camera", "The [Topic] Off The Record", "[Topic] Off The Books", "The [Topic] Off-Menu", "[Topic] After Hours", "The [Topic] After Dark", "[Topic] Late-Night Files", "The [Topic] Inside Access", "[Topic] Backstage Pass", "The Part They Don't Show About [Topic]", "The [Topic] Secrets", "[Topic] Industry Secrets", "The [Topic] Trade Secrets", "[Topic] Best-Kept Secrets", "The [Topic] Open Secret", "[Topic] Secret Weapon", "The [Topic] Secret Sauce", "[Topic] Secret Menu", "The [Topic] Confessions", "[Topic] Real Talk", "The [Topic] Quiet Part Out Loud", "[Topic] Said The Thing", "The [Topic] Whistleblower", "[Topic] Mask Off", "The [Topic] Gloves Off", "[Topic] Uncensored", "The [Topic] Uncut", "[Topic] Raw Footage", "The [Topic] Director's Cut", "[Topic] Deleted Scenes", "The [Topic] Outtakes", "[Topic] Things I Almost Didn't Say", "The [Topic] Won't Post Elsewhere", "[Topic] Only Here", "The [Topic] Insider Scoop", "[Topic] Leaked Memo", "The [Topic] Internal Memo", "[Topic] Overheard", "The [Topic] Paradox", "[Topic] Plot Twist", "The [Topic] Doesn't Add Up", "[Topic] Math Ain't Mathing", "The [Topic] Big Lie", "[Topic] Polite Fiction", "The [Topic] We All Pretend", "[Topic] Story That's Not Real", "The [Topic] Backwards Truth", "[Topic] Upside Down", "The [Topic] Other Side", "[Topic] Third Option", "The [Topic] Missing Variable", "[Topic] Missing Piece", "The [Topic] Skipped Step", "[Topic] Outlier", "The [Topic] Curious Case", "[Topic] Cold Case", "The [Topic] Open Loop", "What Nobody Says About [Topic]", "What They Won't Tell You About [Topic]", "The [Topic] Unsaid", "[Topic] Off Limits", "The [Topic] Taboo", "[Topic] Third Rail", "The [Topic] Elephant In The Room", "[Topic] Whispered Truth", "The [Topic] Only Said At Dinner", "[Topic] Can't Post On LinkedIn", "The [Topic] Too Real For The Grid", "[Topic] Not Brand-Safe", "The [Topic] Hot Take", "[Topic] Spicy Take", "The [Topic] Someone Has To Say It", "[Topic] We're All Thinking", "The [Topic] Group Chat Truth", "[Topic] Only In The Back Room", "The [Topic] Unwritten Rules", "[Topic] Invisible Rules", "The [Topic] Insider Code", "[Topic] Coded Behavior", "The [Topic] Red Flags", "[Topic] Warning Signs", "The [Topic] Exposé", "[Topic] Unmasked", "The [Topic] Scam", "[Topic] Grift", "The [Topic] Frauds Exposed", "[Topic] Knockoffs", "The [Topic] Impostors", "[Topic] Called Out", "The [Topic] Receipts Drop", "[Topic] Caught In 4K", "The [Topic] Evidence Board", "[Topic] Paper Trail", "The [Topic] Side-Eye Files", "[Topic] Watch List", "The [Topic] Avoid List", "[Topic] Common Traps", "The [Topic] Bait & Switch", "[Topic] Fine Print Exposed", "The [Topic] Underground", "[Topic] Whisper Network", "The [Topic] Quiet Power Players", "[Topic] Hidden Hands", "The [Topic] Real Decision Makers", "[Topic] Gatekeepers Exposed", "The [Topic] Off The Grid", "[Topic] Hidden Gems", "The [Topic] Members-Only", "[Topic] Behind The Velvet Rope", "The [Topic] Behind The Paywall", "[Topic] OG Secrets", "The [Topic] Veteran Files", "[Topic] Industry Lore", "The [Topic] Cautionary Tales", "[Topic] Forbidden Tactics", "The [Topic] Files", "[Topic] Dossier", "The [Topic] Black Book", "[Topic] Confidential", "The [Topic] Redacted Pages", "[Topic] Recovered Drafts", "The [Topic] Deleted Folder", "[Topic] Found Footage", "The [Topic] Lost Episode", "[Topic] Pulled From The Vault", "The [Topic] Vault Open", "[Topic] Why I Walked Away", "The [Topic] Lie I Used To Tell", "[Topic] Reformed", "The [Topic] I'd Never Recommend Again", "What Happens When You [Verb] [Topic]", "The Quiet Way To [Verb] [Topic]", "Nobody Tells You How To [Verb] [Topic]", "What [Niche] Won't Say About [Topic]", "The [Topic] Secret In [Niche]", "[Niche] Has A [Topic] Problem", "[Number] [Topic] Secrets Nobody Shares", "[Number] Things They Skip About [Topic]", "What Every [Identity] Gets Wrong About [Topic]", "The [Topic] Truth For The [Identity]", "The [Topic] And [Outcome] Connection", "What [Topic] Is Really Doing To Your [Outcome]"], "entertain": ["POV: You're A [Identity]", "POV: [Identity] Enters The Chat", "POV: [Identity] Opens The Laptop", "POV: [Identity] Pulls Up", "POV: You're The Only [Identity] In The Room", "POV: You Just Became [Identity]", "POV: [Identity] Says No", "POV: [Identity] Says Yes", "POV: [Identity] Charges More", "POV: [Identity] Walks Away From The Deal", "POV: [Identity] Fires The Client", "POV: [Identity] Hires The Help", "POV: [Identity] Takes The Day Off", "POV: [Identity] Doesn't Reply", "POV: [Identity] Replies All", "POV: [Identity] Sends The Voice Note", "POV: [Identity] Has Two Phones", "POV: [Identity] Has Two Inboxes", "POV: [Identity] Sees The Bank Account", "POV: [Identity] Reads Her Own Reviews", "[Identity] Reacts To [Topic]", "[Identity] Reviews [Topic]", "[Identity] Rates [Topic]", "[Identity] Roasts [Topic]", "[Identity] Reads [Topic]", "[Identity] Tries [Topic]", "[Identity] Quits [Topic] For 30 Days", "[Identity] Swaps [Topic] For [Outcome]", "[Identity] Audits [Topic]", "[Identity] Side-Eyes [Topic]", "[Identity] Is Obsessed With [Topic]", "[Identity] Is Over [Topic]", "The [Identity] Co-Sign", "[Identity] Endorsement", "The [Identity] Veto", "[Identity] Honest Review", "The [Identity] Brutal Review", "[Identity] Star Rating", "The [Identity] Red Flag Rating", "[Identity] Green Flag Rating", "The [Identity] Ick Meter", "[Identity] Group Chat Reviews", "The [Identity] Hot Take Reviews", "The [Topic] Tier List", "[Topic] Rated S To F", "The [Topic] Power Rankings", "[Topic] Leaderboard", "The [Topic] Top Ten", "[Topic] Hot Or Not", "The [Topic] Bracket", "[Topic] Tournament", "The [Topic] Draft", "[Topic] MVP Of The Month", "The [Topic] Biggest Glow-Up", "[Topic] Biggest Flop", "The [Topic] Hall Of Fame", "[Topic] Hall Of Shame", "The [Topic] Hall Of Mid", "[Topic] Underrated List", "The [Topic] Overrated List", "[Topic] Sleeper Hits", "The [Topic] Cult Classics", "[Topic] Comeback List", "The [Topic] GOAT Debate", "The [Identity] Starter Pack", "[Identity] Archetypes", "The [Identity] Personality Types", "[Identity] Spectrum", "The [Identity] Vibe Check", "[Identity] Mood Board", "The [Identity] Aesthetic", "[Identity] Core", "The [Identity] Era Explained", "[Identity] Energy Rankings", "The [Identity] Signs You Are One", "[Identity] Kind Of Girl", "The [Identity] Brand Type", "[Identity] Math", "The [Identity] Logic", "[Identity] Routine", "The [Identity] Day In The Life", "[Identity] Launch Day", "The [Identity] Worst Day", "[Identity] Boss Mode", "The [Topic] Drama", "[Topic] Beef", "The [Topic] Feud Timeline", "[Topic] Falling Out", "The [Topic] Cold War", "[Topic] Subtweet Saga", "The [Topic] Shade Olympics", "[Topic] Group Chat Saga", "The [Topic] Group Chat Leaks", "[Topic] Overheard At [Outcome]", "The [Topic] Backstage Drama", "[Topic] Tea Time", "The [Topic] Hot Tea", "[Topic] Receipts Show", "The [Topic] Caught Slippin'", "[Topic] Unhinged Hall Of Fame", "The [Topic] Spiral", "[Topic] Power Play", "The [Topic] Hostile Takeover", "[Topic] Boardroom Drama", "[Topic] Storytime", "The [Topic] Full Saga", "[Topic] Origin Story", "The [Topic] How It Started Vs How It's Going", "[Topic] Underdog Origin", "The [Topic] Villain Origin", "[Topic] Side Quest", "The [Topic] Main Character Arc", "[Topic] Redemption Arc", "The [Topic] Comeback Arc", "[Topic] Healing Arc", "The [Topic] Toxic Era", "[Topic] Soft Era", "The [Topic] Boss Era", "[Topic] Bag Era", "The [Topic] Broke Era", "[Topic] Quiet Era", "The [Topic] Loud Era", "[Topic] Villain Era", "The [Topic] Cinematic Universe", "[Topic] The Movie", "The [Topic] The Series", "[Topic] The Podcast", "The [Topic] Reality Show", "[Topic] Hot Sheet", "The [Topic] Watercooler", "[Topic] Late Night Show", "The [Topic] Morning Briefing", "[Topic] Friday Drop", "The [Topic] Sunday Special", "[Topic] Breaking News", "The [Topic] Editor's Note", "[Topic] Special Guest", "The [Topic] Surprise Drop", "The [Topic] Simulator", "[Topic] Speedrun", "The [Topic] Final Boss", "[Topic] Cheat Codes", "The [Topic] Easter Eggs", "[Topic] Boss Level", "The [Topic] What's In My Stack", "[Topic] What's In My Calendar", "The [Topic] Show Me The Numbers", "[Topic] Choose Your Own Adventure", "The [Topic] Pick A Lane", "[Topic] Who Did It Better", "Watch Me [Verb] [Topic]", "POV: You Finally [Verb] [Topic]", "Trying To [Verb] [Topic] In Real Time", "[Niche] Reacts To [Topic]", "The [Niche] Group Chat On [Topic]", "[Topic] But Make It [Niche]", "[Number] Days Of [Topic]", "[Number] Types Of [Topic] People", "The [Outcome] Blooper Reel", "POV: You Just Hit [Outcome]"]};
 
   var CATEGORIES = [
     { key: 'educate',   label: 'Educate',   desc: 'Teach your audience something valuable' },
@@ -632,42 +493,61 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
   var growables = [];
   function fitAll() { growables.forEach(function (f) { f(); }); }
 
-  /* ---------- title generation, ported from the original formula bank ---------- */
-  function replaceVariables(formula, inputs) {
-    return formula
-      .replace(/\[Topic\]/g, inputs.topic || '')
-      .replace(/\[Identity\]/g, inputs.identity || '')
-      .replace(/\[Outcome\]/g, inputs.outcome || '')
-      .replace(/\[Niche\]/g, inputs.niche || '')
-      .replace(/\[Number\]/g, inputs.number || '')
-      .replace(/\[Verb\]/g, inputs.verb || '')
-      .replace(/\[Old\]/g, inputs.identity || '')
-      .replace(/\[New\]/g, inputs.outcome || '')
-      .replace(/\[Activity\]/g, inputs.topic || '')
-      .replace(/\[Audience\]/g, inputs.niche || '')
-      .replace(/\[Adjective\]/g, '')
-      .replace(/\[Action\]/g, inputs.verb || '')
-      .replace(/\[Place\]/g, inputs.niche || '')
-      .replace(/\[Thing\]/g, inputs.topic || '')
-      .replace(/\s{2,}/g, ' ')
-      .replace(/\s+([,.])/g, '$1')
-      .replace(/:\s*$/g, '')
-      .trim();
+  /* ---------- title generation ---------- */
+  function neededFields(formula) {
+    return (formula.match(/\[\w+\]/g) || []).map(function (t) { return t.slice(1, -1).toLowerCase(); });
   }
 
-  function generateTitles(category, inputs, count) {
-    count = count || 8;
-    var formulas = FORMULAS[category];
-    if (!formulas || formulas.length === 0) return [];
-    var valid = formulas.filter(function (f) {
-      var r = replaceVariables(f, inputs);
-      return r.indexOf('[') < 0 && r.indexOf(']') < 0 && r.length > 3;
+  function fillFormula(formula, filled) {
+    return formula.replace(/(\bA )?\[(\w+)\]/g, function (match, article, name) {
+      var value = filled[name.toLowerCase()];
+      if (!article) return value;
+      var an = /^[aeiou]/i.test(value) && !/^(uni|use|eu|one\b)/i.test(value);
+      return (an ? 'An ' : 'A ') + value;
     });
-    var pool = valid.length >= count ? valid : formulas;
-    var shuffled = pool.slice().sort(function () { return Math.random() - 0.5; });
-    var selected = shuffled.slice(0, Math.min(count, shuffled.length));
-    return selected.map(function (f) { return replaceVariables(f, inputs); })
-      .filter(function (t) { return t.length > 3 && t.indexOf('[') < 0 && t.indexOf(']') < 0; });
+  }
+
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  // Only uses formulas whose boxes are all filled in, so a title never has a gap.
+  // Every box she fills in shows up in at least one title, and "another 8" avoids repeats.
+  function generateTitles(category, inputs, count, previous) {
+    var filled = {};
+    FIELDS.forEach(function (f) {
+      var v = (inputs[f.key] || '').trim().replace(/\s+/g, ' ');
+      if (v) filled[f.key] = v;
+    });
+
+    var usable = shuffle(FORMULAS[category] || []).map(function (f) {
+      return { needs: neededFields(f), formula: f };
+    }).filter(function (o) {
+      return o.needs.every(function (k) { return filled[k]; });
+    });
+    usable.forEach(function (o) { o.title = fillFormula(o.formula, filled); });
+
+    var fresh = usable.filter(function (o) { return previous.indexOf(o.title) < 0; });
+    var pool = fresh.concat(usable.filter(function (o) { return fresh.indexOf(o) < 0; }));
+
+    var picked = [];
+    var titles = [];
+    function pick(o) {
+      if (!o || titles.length >= count || titles.indexOf(o.title) >= 0) return;
+      picked.push(o);
+      titles.push(o.title);
+    }
+    shuffle(Object.keys(filled)).forEach(function (k) {
+      var uses = function (o) { return o.needs.indexOf(k) >= 0; };
+      if (!picked.some(uses)) pick(pool.filter(uses)[0]);
+    });
+    pool.forEach(pick);
+    return shuffle(titles);
   }
 
   /* ---------- renders ---------- */
@@ -722,7 +602,7 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
     var locked = !!state.selectedTitle;
     list.innerHTML = '';
 
-    document.getElementById('titlesHeading').textContent = locked ? 'Your selected title' : 'Your 8 title options';
+    document.getElementById('titlesHeading').innerHTML = locked ? 'Your selected <em>title</em>' : 'Your title <em>options</em>';
     document.getElementById('titlesSub').textContent = locked
       ? 'Locked in. Scroll down to build your episode.'
       : 'Pick the one that pulls.';
@@ -736,13 +616,9 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
       var row = el('div', { class: 'title-row' + (isSel ? ' sel' : ''), role: 'button', tabindex: '0' });
       row.appendChild(el('span', { class: 'title-num', text: String(i + 1).padStart(2, '0') }));
 
-      var main = el('div', { class: 'title-main' });
-      main.appendChild(el('div', { class: 'title-text', text: title }));
-      var catLabel = state.category ? state.category.charAt(0).toUpperCase() + state.category.slice(1) : '';
-      if (catLabel) main.appendChild(el('span', { class: 'title-tag', text: catLabel }));
-      row.appendChild(main);
+      row.appendChild(el('div', { class: 'title-text', text: title }));
 
-      var copy = el('button', { class: 'copy-btn', type: 'button', text: 'Copy' });
+      var copy = el('button', { class: 'btn-mini', type: 'button', text: 'Copy' });
       copy.addEventListener('click', function (e) {
         e.stopPropagation();
         copyText(title, copy, 'Copy');
@@ -752,6 +628,7 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
       var choose = function () { if (!locked) selectTitle(title); };
       row.addEventListener('click', choose);
       row.addEventListener('keydown', function (e) {
+        if (e.target !== row) return;
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
       });
       list.appendChild(row);
@@ -764,21 +641,10 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
     BEATS.forEach(function (b) {
       var box = el('div', { class: 'beat' });
 
-      if (b.key === 'hook') {
-        var linkWrap = el('div', { class: 'beat-link' });
-        linkWrap.appendChild(el('a', {
-          class: 'btn-underline',
-          href: 'https://hooksuite.womanmasteryhqportal.com/',
-          target: '_blank', rel: 'noopener',
-          text: 'Use the WMHQ Hook Suite'
-        }));
-        box.appendChild(linkWrap);
-      }
-
       var head = el('div', { class: 'beat-head' });
       head.appendChild(el('div', { class: 'beat-num', text: String(b.num) }));
-      var meta = el('div');
-      meta.appendChild(el('div', { class: 'beat-label', text: b.label }));
+      var meta = el('div', { class: 'beat-meta' });
+      meta.appendChild(el('label', { class: 'beat-label', for: 'beat-' + b.key, text: b.label }));
       meta.appendChild(el('p', { class: 'beat-desc', text: b.desc }));
       head.appendChild(meta);
       box.appendChild(head);
@@ -797,6 +663,16 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
         save();
       });
       box.appendChild(field);
+      if (b.key === 'hook') {
+        var link = el('p', { class: 'beat-link' });
+        link.appendChild(el('a', {
+          class: 'text-link',
+          href: 'https://tools.womanmasteryhqportal.com/hooksuite/',
+          target: '_blank', rel: 'noopener',
+          text: 'Need a hook? Open the Hook Suite'
+        }));
+        box.appendChild(link);
+      }
       wrap.appendChild(box);
     });
   }
@@ -808,7 +684,7 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
     var card = el('div', { class: 'export-card' });
 
     var top = el('div', { class: 'export-top' });
-    top.appendChild(el('p', { class: 'et-eyebrow', text: 'Woman Mastery HQ' }));
+    top.appendChild(el('p', { class: 'et-eyebrow', text: 'Woman Mastery HQ™' }));
     top.appendChild(el('p', { class: 'et-name', text: 'Signature Series Builder' }));
     card.appendChild(top);
 
@@ -820,7 +696,6 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
       bodyEl.appendChild(bw);
     }
     bodyEl.appendChild(el('h3', { class: 'export-title', text: state.selectedTitle || '' }));
-    bodyEl.appendChild(el('div', { class: 'export-rule' }));
 
     var any = false;
     BEATS.forEach(function (b, i) {
@@ -829,8 +704,8 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
       any = true;
       var beat = el('div', { class: 'export-beat' });
       var head = el('div', { class: 'export-beat-head' });
-      head.appendChild(el('span', { class: 'export-beat-num', text: String(i + 1) }));
-      head.appendChild(el('span', { class: 'export-beat-label', text: b.label }));
+      head.appendChild(el('span', { text: String(i + 1) }));
+      head.appendChild(el('span', { text: b.label }));
       beat.appendChild(head);
       beat.appendChild(el('p', { class: 'export-beat-text', text: v }));
       bodyEl.appendChild(beat);
@@ -840,14 +715,46 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
     }
     card.appendChild(bodyEl);
 
-    var foot = el('div', { class: 'export-foot' });
-    foot.appendChild(el('p', { text: 'Built with Woman Mastery HQ' }));
-    card.appendChild(foot);
+    card.appendChild(el('div', { class: 'export-foot', text: 'Built with Woman Mastery HQ™' }));
 
     wrap.appendChild(card);
 
     var hasContent = BEATS.some(function (b) { return (state.episode[b.key] || '').trim(); });
     document.getElementById('pdfBtn').disabled = !hasContent;
+  }
+
+  /* ---------- step menu ---------- */
+  var STEPS = ['Category', 'Variables', 'Titles', 'Episode', 'Export'];
+  function stepEl(i) { return document.getElementById('step' + (i + 1)); }
+
+  function buildStepNav() {
+    var nav = document.getElementById('stepnav');
+    STEPS.forEach(function (name, i) {
+      var b = el('button', { type: 'button', text: (i + 1) + ' ' + name });
+      b.addEventListener('click', function () { stepEl(i).scrollIntoView({ block: 'start' }); });
+      nav.appendChild(b);
+    });
+    window.addEventListener('scroll', updateStepNav, { passive: true });
+  }
+
+  var activeStep = -1;
+  function updateStepNav() {
+    var nav = document.getElementById('stepnav');
+    var current = 0;
+    STEPS.forEach(function (name, i) {
+      var open = !stepEl(i).classList.contains('hidden');
+      nav.children[i].disabled = !open;
+      if (open && stepEl(i).getBoundingClientRect().top <= 160) current = i;
+    });
+    if (current === activeStep) return;
+    activeStep = current;
+    STEPS.forEach(function (name, i) {
+      nav.children[i].classList.toggle('active', i === current);
+      if (i === current) nav.children[i].setAttribute('aria-current', 'step');
+      else nav.children[i].removeAttribute('aria-current');
+    });
+    var on = nav.children[current];
+    nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.clientWidth / 2;
   }
 
   function renderAll() {
@@ -861,6 +768,7 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
     show('step5', !!state.selectedTitle);
     if (state.selectedTitle) { renderBeats(); renderExport(); }
     fitAll();
+    updateStepNav();
   }
 
   /* ---------- actions ---------- */
@@ -888,7 +796,7 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
 
   window.generate = function () {
     if (!state.category) return;
-    state.titles = generateTitles(state.category, state.inputs, 8);
+    state.titles = generateTitles(state.category, state.inputs, 8, state.titles);
     state.selectedTitle = null;
     renderAll();
     saveNow();
@@ -955,6 +863,12 @@ textarea.ta-compact { min-height: 44px; resize: none; overflow: hidden; }
     window.addEventListener('beforeprint', fitAll);
   }
 
+  document.getElementById('classToggle').addEventListener('click', function () {
+    var open = this.closest('.class-card').classList.toggle('desc-open');
+    this.setAttribute('aria-expanded', String(open));
+  });
+
+  buildStepNav();
   renderAll();
   bindCommit();
   scheduleFit();
