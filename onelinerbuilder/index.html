@@ -572,12 +572,6 @@ textarea:focus, input:focus { border-color: var(--deep-red); box-shadow: 0 0 0 3
 
 /* -- IP + footer ------------------------------------ */
 .ip-note { font-size: 10.5px; line-height: 1.6; color: var(--muted); opacity: 0.6; max-width: 640px; margin: 36px auto 48px; text-align: center; padding: 0 24px; }
-.wmhq-footer { background: var(--dark-red); color: rgba(241,235,235,0.55); padding: 26px 24px 30px; text-align: center; }
-.wmhq-footer-inner { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; align-items: center; }
-.wmhq-footer-copy { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(241,235,235,0.7); }
-.wmhq-footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
-.wmhq-footer-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(241,235,235,0.5); text-decoration: none; }
-.wmhq-footer-links a:hover { color: var(--blush); }
 
 :focus-visible { outline: 2px solid var(--deep-red); outline-offset: 2px; }
 
@@ -743,13 +737,18 @@ textarea:focus, input:focus { border-color: var(--oxblood); box-shadow: none; }
 .save-flash { font-family: var(--mono); font-weight: 400; letter-spacing: 0.16em; background: var(--oxblood); color: var(--parchment); }
 
 /* Footer: matches the dashboard */
-.wmhq-footer { background: var(--oxblood); padding: 34px 24px 30px; margin-top: 44px; }
-.wmhq-footer-inner { gap: 12px; }
-.wmhq-footer-legal { max-width: 640px; font-size: 11px; line-height: 1.65; color: var(--on-dark-quiet); padding-bottom: 6px; }
-.wmhq-footer-copy { font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: 0.18em; line-height: 1.8; color: var(--on-dark-soft); }
-.wmhq-footer-links { gap: 22px; }
-.wmhq-footer-links a { font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: 0.18em; color: var(--on-dark-quiet); }
-.wmhq-footer-links a:hover { color: var(--blush); }
+.wmhq-footer {
+  background: #3B0100; margin-top: 44px; padding: 12px 24px; font-size: 11px; line-height: 1.5; text-align: center;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
+}
+.wmhq-footer p { margin: 0; font-size: inherit; line-height: inherit; color: rgba(243,236,227,0.62); }
+.wmhq-footer a { color: #F2C6D0; text-decoration: underline; text-underline-offset: 3px; }
+.wmhq-footer a:hover { color: #F3ECE3; }
+@media (max-width: 640px) {
+  .wmhq-footer { padding: 16px 20px; }
+  .wmhq-footer p { flex-basis: 100%; }
+  .wmhq-footer a { padding: 4px 0; }
+}
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -829,15 +828,11 @@ textarea:focus, input:focus { border-color: var(--oxblood); box-shadow: none; }
 </div>
 
 <footer class="wmhq-footer">
-  <div class="wmhq-footer-inner">
-    <p class="wmhq-footer-legal">This work is the sole property of Jessica Marie Holdings Pty Ltd. You do not have permission to share, sublicense, distribute, duplicate, sell, licence, reproduce, or create derivative works from this material in any capacity. All intellectual property rights relating to this digital product are proprietary and reserved exclusively by Jessica Marie Holdings Pty Ltd.</p>
-    <p class="wmhq-footer-copy">&copy; 2026 Jessica Marie Holdings Pty Ltd. All rights reserved.</p>
-    <div class="wmhq-footer-links">
-      <a href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
-      <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy Policy</a>
-    </div>
-  </div>
+  <p>&copy; <span id="footerYear">2026</span> Jessica Marie Holdings Pty Ltd. All rights reserved.</p>
+  <a href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms and conditions</a>
+  <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy policy</a>
 </footer>
+<script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
 
 <script>
 /* ===================================================

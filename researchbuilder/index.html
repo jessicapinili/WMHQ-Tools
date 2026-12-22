@@ -477,15 +477,19 @@ input.inp::placeholder, textarea.inp::placeholder { color: rgba(122,90,90,0.45);
   text-align: center; padding: 0 24px; font-weight: 400;
 }
 .wmhq-footer {
-  background: var(--merlot); color: rgba(241,235,235,0.55);
-  padding: 26px 24px 30px; text-align: center;
-  border-top: 1px solid rgba(241,235,235,0.08);
+  background: #3B0100; margin-top: 44px; padding: 12px 24px; font-size: 11px; line-height: 1.5; text-align: center;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
 }
-.wmhq-footer-inner { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; align-items: center; }
-.wmhq-footer-copy { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(241,235,235,0.7); }
-.wmhq-footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
-.wmhq-footer-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(241,235,235,0.5); text-decoration: none; }
-.wmhq-footer-links a:hover { color: var(--blush); }
+.wmhq-footer p { margin: 0; font-size: inherit; line-height: inherit; color: rgba(243,236,227,0.62); }
+.wmhq-footer a { color: #F2C6D0; text-decoration: underline; text-underline-offset: 3px; }
+.wmhq-footer a:hover { color: #F3ECE3; }
+@media (max-width: 640px) {
+  .wmhq-footer { padding: 16px 20px; }
+  .wmhq-footer p { flex-basis: 100%; }
+  .wmhq-footer a { padding: 4px 0; }
+}
+/* The legal paragraph is kept for the saved PDF only */
+@media screen { .pdf-disclaimer { display: none; } }
 
 :focus-visible { outline: 2px solid var(--deep-red); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -541,13 +545,9 @@ input.inp::placeholder, textarea.inp::placeholder { color: rgba(122,90,90,0.45);
 <p class="pdf-disclaimer">This work is the sole property of Jessica Pinili. You do not have permission to share, sublicense, distribute, duplicate, sell, licence, or create derivative works in any capacity. All rights on intellectual property of this digital product are proprietary and reserved for exclusive use by Jessica Pinili alone.</p>
 
 <footer class="wmhq-footer">
-  <div class="wmhq-footer-inner">
-    <p class="wmhq-footer-copy">&copy; <span id="footerYear"></span> Jessica Pinili. All rights reserved.</p>
-    <div class="wmhq-footer-links">
-      <a href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
-      <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy Policy</a>
-    </div>
-  </div>
+  <p>&copy; <span id="footerYear">2026</span> Jessica Marie Holdings Pty Ltd. All rights reserved.</p>
+  <a href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms and conditions</a>
+  <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy policy</a>
 </footer>
 
 <div class="toast" id="toast"></div>
