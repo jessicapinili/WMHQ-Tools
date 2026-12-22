@@ -378,13 +378,18 @@ a.nitem:hover .go-arr { transform: translateX(3px); }
 .empty { margin-top: 22px; font-size: 15px; color: var(--muted); }
 
 /* footer */
-.wmhq-footer-legal { max-width: 640px; font-size: 11px; line-height: 1.65; color: var(--on-dark-quiet); padding-bottom: 6px; }
-.wmhq-footer { background: var(--oxblood); padding: 34px 24px 30px; text-align: center; margin-top: 44px; }
-.wmhq-footer-inner { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; align-items: center; }
-.wmhq-footer-copy { color: var(--on-dark-soft); font-size: 10px; line-height: 1.8; }
-.wmhq-footer-links { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
-.wmhq-footer-links a { color: var(--on-dark-quiet); text-decoration: none; font-size: 10px; }
-.wmhq-footer-links a:hover { color: var(--blush); }
+.wmhq-footer {
+  background: var(--oxblood); margin-top: 44px; padding: 12px 24px; font-size: 11px; line-height: 1.5; text-align: center;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px;
+}
+.wmhq-footer p { margin: 0; color: var(--on-dark-soft); }
+.wmhq-footer a { color: var(--blush); text-decoration: underline; text-underline-offset: 3px; }
+.wmhq-footer a:hover { color: var(--parchment); }
+@media (max-width: 640px) {
+  .wmhq-footer { padding: 16px 20px; }
+  .wmhq-footer p { flex-basis: 100%; }
+  .wmhq-footer a { padding: 4px 0; }
+}
 
 /* ============ BIGGER SCREENS ============ */
 @media (min-width: 720px) {
@@ -468,14 +473,9 @@ a.nitem:hover .go-arr { transform: translateX(3px); }
 
 
   <footer class="wmhq-footer">
-    <div class="wmhq-footer-inner">
-      <p class="wmhq-footer-legal">This work is the sole property of Jessica Marie Holdings Pty Ltd. You do not have permission to share, sublicense, distribute, duplicate, sell, licence, or create derivative works in any capacity. All rights on intellectual property of this digital product are proprietary and reserved for exclusive use by Jessica Marie Holdings Pty Ltd alone.</p>
-      <p class="mono wmhq-footer-copy">&copy; <span id="footerYear"></span> Jessica Marie Holdings Pty Ltd. All rights reserved.</p>
-      <div class="wmhq-footer-links">
-        <a class="mono" href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
-        <a class="mono" href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy Policy</a>
-      </div>
-    </div>
+    <p>&copy; <span id="footerYear"></span> Jessica Marie Holdings Pty Ltd. All rights reserved.</p>
+    <a href="https://www.jessicapinili.com/jpinili-terms-conditions" target="_blank" rel="noopener">Terms and conditions</a>
+    <a href="https://www.jessicapinili.com/jpinili-privacy-statement" target="_blank" rel="noopener">Privacy policy</a>
   </footer>
 </div>
 
