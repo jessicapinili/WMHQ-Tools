@@ -265,7 +265,7 @@ body.nav-open .backdrop { display: block; }
 @media (min-width: 560px) { .card.mini { padding: 18px 18px 16px; } .card.mini h3 { font-size: 17.5px; } }
 @media (min-width: 981px) { .duo { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; } }
 
-/* home: yellow card, new and updated | coming soon */
+/* home: yellow card, new and updated | coming soon | under construction */
 .section.yellow.news { padding-top: 26px; padding-bottom: 14px; }
 .news-grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
 .news-head { display: flex; justify-content: space-between; font-size: 10.5px; color: #9A7B1E; padding-bottom: 12px; }
@@ -281,10 +281,13 @@ a.nitem:hover .go-arr { transform: translateX(3px); }
 .news-col.soon .nitem .t { color: #8E8585; font-weight: 500; }
 .news-col.soon .nitem .tag { color: #A39A9A; }
 @media (min-width: 760px) {
-  .news-grid { grid-template-columns: 1fr 1fr; gap: 0; }
-  .news-col + .news-col { border-left: 1px solid rgba(154,123,30,0.22); padding-left: 32px; }
-  .news-col:first-child { padding-right: 32px; }
+  .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .news-col { padding: 0 24px; }
+  .news-col:first-child { padding-left: 0; }
+  .news-col:last-child { padding-right: 0; }
+  .news-col + .news-col { border-left: 1px solid rgba(154,123,30,0.22); }
 }
+@media (min-width: 760px) and (max-width: 1560px) { .news-col.soon .nitem .tag { display: none; } }
 
 /* noticeboard: what's new, updated, coming soon */
 .board { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -484,6 +487,7 @@ a.nitem:hover .go-arr { transform: translateX(3px); }
    EDIT HERE. This is the full tool list.
    pillar must be one of: influence | visibility | cash | identity
    isNew / veryNew / isUpdated control the tag on the card.
+   underConstruction: true takes a tool off its phase page and lists it under Under construction on home.
    ========================================================= */
 const TOOLS = [
   { title: "Headline/Tagline Generator", pillar: "soon", comingSoon: true, description: "Coming soon.", url: "" },
@@ -495,11 +499,11 @@ const TOOLS = [
   { title: "Black Friday Sales Tool", pillar: "cash", description: "Build one Black Friday offer worth buying. Price it without eating your profit, pick the right deal type, run the 30 day campaign, and architect the offer before you build anything.", url: "https://blackfridaytool.womanmasteryhqportal.com/" },
   // Hidden for now (Offer Generator page still exists). Remove the // to bring it back.
   // { title: "Offer Generator", pillar: "influence", description: "A strategic tool to help you sharpen your offers, clarify your messaging, and create higher converting copy using proven offer positioning frameworks.", url: "https://tools.womanmasteryhqportal.com/offergenerator/" },
-  { title: "Research Builder", pillar: "influence", description: "Map who you are really speaking to. Build the language, desires, and objections behind your messaging so your content lands with the right buyer.", url: "https://tools.womanmasteryhqportal.com/researchbuilder/" },
+  { title: "Research Builder", pillar: "influence", underConstruction: true, description: "Map who you are really speaking to. Build the language, desires, and objections behind your messaging so your content lands with the right buyer.", url: "https://tools.womanmasteryhqportal.com/researchbuilder/" },
   { title: "Signature Series Builder", pillar: "visibility", description: "Generate your ideas into a series your audience follows. Filter by education, inspiration, intrigue or entertainment.", url: "https://tools.womanmasteryhqportal.com/signatureseries/" },
   { title: "Hook Suite", pillar: "visibility", description: "Generate scroll stopping hooks for every stage of your funnel. Filter by content type, platform intent, and tone.", url: "https://tools.womanmasteryhqportal.com/hooksuite/" },
   { title: "Conversion Calculator", pillar: "cash", description: "Know your numbers. Calculate what it takes to hit your revenue goals based on your offer price and conversion rate.", url: "https://tools.womanmasteryhqportal.com/conversioncalculator/" },
-  { title: "Ideal Lifestyle Number", pillar: "cash", description: "Calculate your ideal lifestyle number.", url: "https://tools.womanmasteryhqportal.com/idealifestylenumber/" },
+  { title: "Ideal Lifestyle Number", pillar: "cash", underConstruction: true, description: "Calculate your ideal lifestyle number.", url: "https://tools.womanmasteryhqportal.com/idealifestylenumber/" },
   { title: "Capacity Breakthrough Method", pillar: "identity", description: "Identify the hidden capacity patterns keeping you from your next level.", url: "https://tools.womanmasteryhqportal.com/capacitybreakthrough/" },
   // Hidden for now (Vision Mapping page still exists). Remove the // to bring it back.
   // { title: "Vision Mapping", pillar: "identity", description: "Map your vision with clarity and intention to align your business with the life you're building.", url: "https://tools.womanmasteryhqportal.com/visionmapping/" }
@@ -522,7 +526,7 @@ try { starred = JSON.parse(localStorage.getItem('wmhq_starred') || '[]'); } catc
 function saveStarred() { try { localStorage.setItem('wmhq_starred', JSON.stringify(starred)); } catch (e) {} }
 
 const byTitle = (a, b) => a.title.localeCompare(b.title);
-const live = TOOLS.filter(t => !t.comingSoon);
+const live = TOOLS.filter(t => !t.comingSoon && !t.underConstruction);
 
 const ICONS = {
   influence: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
@@ -599,6 +603,7 @@ function miniSoon(t) {
 function render() {
   const fresh = live.filter(t => t.isNew || t.isUpdated).sort((a, b) => (b.veryNew ? 1 : 0) - (a.veryNew ? 1 : 0) || byTitle(a, b));
   const soon = TOOLS.filter(t => t.comingSoon);
+  const building = TOOLS.filter(t => t.underConstruction).sort(byTitle);
   const mine = live.filter(t => starred.includes(t.url)).sort(byTitle);
   const greetEl = document.getElementById('greet');
   const out = document.getElementById('sections');
@@ -672,6 +677,10 @@ function render() {
       <div class="news-col soon">
         <div class="mono news-head"><span>Coming soon</span><span class="n">${String(soon.length).padStart(2, '0')}</span></div>
         <ul>${soon.map(t => `<li><span class="nitem"><span class="t">${t.title}</span><span class="mono tag">In the works</span></span></li>`).join('')}</ul>
+      </div>
+      <div class="news-col soon">
+        <div class="mono news-head"><span>Under construction</span><span class="n">${String(building.length).padStart(2, '0')}</span></div>
+        <ul>${building.map(t => `<li><span class="nitem"><span class="t">${t.title}</span></span></li>`).join('')}</ul>
       </div>
     </div>
   </section>`;
